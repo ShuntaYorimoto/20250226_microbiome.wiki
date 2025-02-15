@@ -2,9 +2,9 @@
 
 ## Data
 
-## UNIX基本コマンド
+# UNIX基本コマンド
 
-### ディレクトリの中身を見る (ls)
+## ディレクトリの中身を見る (ls)
 1. カレントディレクトリの内容を表示する。
 ```
 ls
@@ -52,15 +52,15 @@ mkdir ../analysis/250226_dada2
 
 ```
 qiime dada2 denoise-paired \
-    --i-demultiplexed-seqs ../analysis/250226_import/paired-end-demux.qza \
-    --p-trim-left-f 16 \
-    --p-trim-left-r 24 \
-    --p-trunc-len-f 250 \
-    --p-trunc-len-r 250 \
-    --p-n-threads 2 \
-    --o-representative-sequences ../analysis/250226_dada2/rep-seqs-dada2.qza \
-    --o-table ../analysis/250226_dada2/table-dada2.qza \
-    --o-denoising-stats ../analysis/250226_dada2/stats-dada2.qza
+  --i-demultiplexed-seqs ../analysis/250226_import/paired-end-demux.qza \
+  --p-trim-left-f 16 \
+  --p-trim-left-r 24 \
+  --p-trunc-len-f 250 \
+  --p-trunc-len-r 250 \
+  --p-n-threads 2 \
+  --o-representative-sequences ../analysis/250226_dada2/rep-seqs-dada2.qza \
+  --o-table ../analysis/250226_dada2/table-dada2.qza \
+  --o-denoising-stats ../analysis/250226_dada2/stats-dada2.qza
 ```
 stdout:
 ```
@@ -69,8 +69,21 @@ Saved FeatureData[Sequence] to: ../analysis/250226_dada2/rep-seqs-dada2.qza
 Saved SampleData[DADA2Stats] to: ../analysis/250226_dada2/stats-dada2.qza
 ```
 
+```
+qiime metadata tabulate \
+  --m-input-file ../analysis/250226_dada2/stats-dada2.qza \
+  --o-visualization ../analysis/250226_dada2/stats-dada2.qzv
+```
+stdout:
+```
+Saved Visualization to: ../analysis/250226_dada2/stats-dada2.qzv
+```
+
 ## FeatureTable and FeatureData summaries
-## Generate a tree for phylogenetic diversity analyses
-## Alpha and beta diversity analysis
+
+
+## [Advanced] Generate a tree for phylogenetic diversity analyses
+## [Advanced] Alpha and beta diversity analysis
 ## Taxonomic analysis
+
 
