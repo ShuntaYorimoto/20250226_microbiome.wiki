@@ -15,6 +15,7 @@ ls data
 ```
 
 # QIIME2を用いた細菌叢解析
+
 ## Importing data
 ## Demultiplexing sequences
 ## Sequence quality control and feature table construction with DADA2 option
