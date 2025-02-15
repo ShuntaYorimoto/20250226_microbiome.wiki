@@ -29,18 +29,46 @@ qiime tools import \
   --output-path ../analysis/250226_import/paired-end-demux.qza \
   --input-format PairedEndFastqManifestPhred33V2
 ```
-
-`Imported Manifest.tsv as PairedEndFastqManifestPhred33V2 to ../analysis/250226_import/paired-end-demux.qza`
+stdout:
+```
+Imported Manifest.tsv as PairedEndFastqManifestPhred33V2 to ../analysis/250226_import/paired-end-demux.qza
+```
 
 ```
 qiime demux summarize \
   --i-data ../analysis/250226_import/paired-end-demux.qza \
   --o-visualization ../analysis/250226_import/paired-end-demux.qzv
 ```
-
-`Saved Visualization to: ../analysis/250226_import/paired-end-demux.qzv`
+stdout:
+```
+Saved Visualization to: ../analysis/250226_import/paired-end-demux.qzv
+```
 
 ## Sequence quality control and feature table construction with DADA2 option
+
+```
+mkdir ../analysis/250226_dada2
+```
+
+```
+qiime dada2 denoise-paired \
+    --i-demultiplexed-seqs ../analysis/250226_import/paired-end-demux.qza \
+    --p-trim-left-f 16 \
+    --p-trim-left-r 24 \
+    --p-trunc-len-f 250 \
+    --p-trunc-len-r 250 \
+    --p-n-threads 2 \
+    --o-representative-sequences ../analysis/250226_dada2/rep-seqs-dada2.qza \
+    --o-table ../analysis/250226_dada2/table-dada2.qza \
+    --o-denoising-stats ../analysis/250226_dada2/stats-dada2.qza
+```
+stdout:
+```
+Saved FeatureTable[Frequency] to: ../analysis/250226_dada2/table-dada2.qza
+Saved FeatureData[Sequence] to: ../analysis/250226_dada2/rep-seqs-dada2.qza
+Saved SampleData[DADA2Stats] to: ../analysis/250226_dada2/stats-dada2.qza
+```
+
 ## FeatureTable and FeatureData summaries
 ## Generate a tree for phylogenetic diversity analyses
 ## Alpha and beta diversity analysis
