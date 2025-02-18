@@ -6,16 +6,18 @@
 本解析を通じて、各サンプルにおける細菌叢の組成を明らかにする方法を学ぶ。
 
 ## Data　
-リードファイルは、`~/data/`にある。`_R1`はRead1、`_R2`はRead2を意味する。
+リードファイル (fastq.gz) は、`~/data/reads/`にある。`_R1`はRead1、`_R2`はRead2を意味する。
 
 * Reproductive1stInstarNymph: ササコナフキツノアブラムシ1齢普通幼虫（生殖カースト）1匹の全身サンプル
 * Soldier1stInstarNymph: ササコナフキツノアブラムシ1齢兵隊幼虫1匹の全身サンプル
 * ReproductiveAdult: ササコナフキツノアブラムシ成虫（生殖カースト）1匹の全身サンプル
 * ZymoBIOMICS-standard: [ZymoBIOMICS Microbial Community DNA Standard](https://zymoresearch.eu/collections/zymobiomics-microbial-community-standards/products/zymobiomics-microbial-community-dna-standard) 純粋培養された8種の細菌と2種の真菌から抽出したDNAを既知の比率で混合調製した参照サンプル
 
-系統解析に用いるデータベースファイルは、`~/script/`にある。
+系統解析に用いるデータベースファイルやその他ファイルは、`~/data/`にある。
 
 * silva-138-99-nb-classifier.qza: [SILVA rRNA database](https://www.arb-silva.de/) のfull-length 16S rRNA配列を基に、事前に訓練されたNaive Bayes分類器
+* Manifest.tsv: リードファイルがある絶対パスが記載されたタブ区切りテキスト
+* sample-metadata.tsv: サンプルのメタデータが記載されたタブ区切りテキスト
 
 # UNIX基本コマンド
 
