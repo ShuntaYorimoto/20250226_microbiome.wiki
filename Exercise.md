@@ -31,34 +31,34 @@ ls
 ls data
 ```
 
+```
+mkdir analysis
+```
+
 # QIIME2を用いた細菌叢解析
 
 ## Importing data
-```
-cd script
-mkdir ../analysis/250226_import
-```
 
 ```
 qiime tools import \
   --type 'SampleData[PairedEndSequencesWithQuality]' \
-  --input-path Manifest.tsv \
-  --output-path ../analysis/250226_import/paired-end-demux.qza \
+  --input-path data/Manifest.tsv \
+  --output-path analysis/paired-end-demux.qza \
   --input-format PairedEndFastqManifestPhred33V2
 ```
 stdout:
 ```
-Imported Manifest.tsv as PairedEndFastqManifestPhred33V2 to ../analysis/250226_import/paired-end-demux.qza
+Imported Manifest.tsv as PairedEndFastqManifestPhred33V2 to analysis/paired-end-demux.qza
 ```
 
 ```
 qiime demux summarize \
-  --i-data ../analysis/250226_import/paired-end-demux.qza \
-  --o-visualization ../analysis/250226_import/paired-end-demux.qzv
+  --i-data analysis/paired-end-demux.qza \
+  --o-visualization analysis/paired-end-demux.qzv
 ```
 stdout:
 ```
-Saved Visualization to: ../analysis/250226_import/paired-end-demux.qzv
+Saved Visualization to: analysis/paired-end-demux.qzv
 ```
 
 サーバ上のファイルをローカルにダウンロードする場合は、ローカル環境で`scp`コマンドを用いる。
@@ -75,86 +75,90 @@ scp [username]@[IP address]:/home/[username]/analysis/250226_import/paired-end-d
 ## Sequence quality control and feature table construction with DADA2 option
 
 ```
-mkdir ../analysis/250226_dada2
-```
-
-```
 qiime dada2 denoise-paired \
-  --i-demultiplexed-seqs ../analysis/250226_import/paired-end-demux.qza \
+  --i-demultiplexed-seqs analysis/paired-end-demux.qza \
   --p-trim-left-f 16 \
   --p-trim-left-r 24 \
   --p-trunc-len-f 250 \
   --p-trunc-len-r 250 \
   --p-n-threads 2 \
-  --o-representative-sequences ../analysis/250226_dada2/rep-seqs-dada2.qza \
-  --o-table ../analysis/250226_dada2/table-dada2.qza \
-  --o-denoising-stats ../analysis/250226_dada2/stats-dada2.qza
+  --o-representative-sequences analysis/rep-seqs-dada2.qza \
+  --o-table analysis/table-dada2.qza \
+  --o-denoising-stats analysis/stats-dada2.qza
 ```
 stdout:
 ```
-Saved FeatureTable[Frequency] to: ../analysis/250226_dada2/table-dada2.qza
-Saved FeatureData[Sequence] to: ../analysis/250226_dada2/rep-seqs-dada2.qza
-Saved SampleData[DADA2Stats] to: ../analysis/250226_dada2/stats-dada2.qza
+Saved FeatureTable[Frequency] to: analysis/table-dada2.qza
+Saved FeatureData[Sequence] to: analysis/rep-seqs-dada2.qza
+Saved SampleData[DADA2Stats] to: analysis/stats-dada2.qza
 ```
 
 ```
 qiime metadata tabulate \
-  --m-input-file ../analysis/250226_dada2/stats-dada2.qza \
-  --o-visualization ../analysis/250226_dada2/stats-dada2.qzv
+  --m-input-file analysis/stats-dada2.qza \
+  --o-visualization analysis/stats-dada2.qzv
 ```
 stdout:
 ```
-Saved Visualization to: ../analysis/250226_dada2/stats-dada2.qzv
+Saved Visualization to: analysis/stats-dada2.qzv
 ```
 
 ## FeatureTable and FeatureData summaries
 
 ```
 qiime feature-table summarize \
-  --i-table ../analysis/250226_dada2/table-dada2.qza \
-  --o-visualization ../analysis/250226_dada2/table-dada2.qzv \
-  --m-sample-metadata-file sample-metadata.tsv
+  --i-table analysis/table-dada2.qza \
+  --o-visualization analysis/table-dada2.qzv \
+  --m-sample-metadata-file data/sample-metadata.tsv
 ```
 
 stdout:
 ```
-Saved Visualization to: ../analysis/250226_dada2/table-dada2.qzv
+Saved Visualization to: analysis/table-dada2.qzv
 ```
 
 ```
 qiime feature-table tabulate-seqs \
-  --i-data ../analysis/250226_dada2/rep-seqs-dada2.qza \
-  --o-visualization ../analysis/250226_dada2/rep-seqs-dada2.qzv
+  --i-data analysis/rep-seqs-dada2.qza \
+  --o-visualization analysis/rep-seqs-dada2.qzv
 ```
 
 stdout:
 ```
-Saved Visualization to: ../analysis/250226_dada2/rep-seqs-dada2.qzv
+Saved Visualization to: analysis/rep-seqs-dada2.qzv
 ```
 
 ## Taxonomic analysis
 
 ```
-mkdir ../analysis/250226_taxonomy
-```
-
-```
 qiime feature-classifier classify-sklearn \
-  --i-classifier silva-138-99-nb-classifier.qza \
-  --i-reads ../analysis/250226_dada2/rep-seqs-dada2.qza \
-  --o-classification ../analysis/250226_taxonomy/taxonomy.qza
+  --i-classifier data/silva-138-99-nb-classifier.qza \
+  --i-reads analysis/rep-seqs-dada2.qza \
+  --o-classification analysis/taxonomy.qza
 ```
 stdout:
 ```
-Saved FeatureData[Taxonomy] to: ../analysis/250226_taxonomy/taxonomy.qza
+Saved FeatureData[Taxonomy] to: analysis/taxonomy.qza
 ```
 
 ```
 qiime metadata tabulate \
-  --m-input-file ../analysis/250226_taxonomy/taxonomy.qza \
-  --o-visualization ../analysis/250226_taxonomy/taxonomy.qzv
+  --m-input-file analysis/taxonomy.qza \
+  --o-visualization analysis/taxonomy.qzv
 ```
 stdout:
 ```
-Saved Visualization to: ../analysis/250226_taxonomy/taxonomy.qzv
+Saved Visualization to: analysis/taxonomy.qzv
+```
+
+```
+qiime taxa barplot \
+  --i-table analysis/table-dada2.qza \
+  --i-taxonomy analysis/taxonomy.qza \
+  --m-metadata-file data/sample-metadata.tsv \
+  --o-visualization analysis/taxa-bar-plots.qzv
+```
+stdout:
+```
+Saved Visualization to: analysis/taxa-bar-plots.qzv
 ```
