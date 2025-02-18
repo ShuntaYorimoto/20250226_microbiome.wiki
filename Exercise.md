@@ -93,10 +93,42 @@ stdout:
 Saved Visualization to: ../analysis/250226_dada2/table-dada2.qzv
 ```
 
+```
+qiime feature-table tabulate-seqs \
+  --i-data ../analysis/250226_dada2/rep-seqs-dada2.qza \
+  --o-visualization ../analysis/250226_dada2/rep-seqs-dada2.qzv
+```
 
+stdout:
+```
+Saved Visualization to: ../analysis/250226_dada2/rep-seqs-dada2.qzv
+```
 
 ## [Advanced] Generate a tree for phylogenetic diversity analyses
 ## [Advanced] Alpha and beta diversity analysis
 ## Taxonomic analysis
 
+```
+mkdir ../analysis/250226_taxonomy
+```
 
+```
+qiime feature-classifier classify-sklearn \
+  --i-classifier silva-138-99-nb-classifier.qza \
+  --i-reads ../analysis/250226_dada2/rep-seqs-dada2.qza \
+  --o-classification ../analysis/250226_taxonomy/taxonomy.qza
+```
+stdout:
+```
+Saved FeatureData[Taxonomy] to: ../analysis/250226_taxonomy/taxonomy.qza
+```
+
+```
+qiime metadata tabulate \
+  --m-input-file ../analysis/250226_taxonomy/taxonomy.qza \
+  --o-visualization ../analysis/250226_taxonomy/taxonomy.qzv
+```
+stdout:
+```
+Saved Visualization to: ../analysis/250226_taxonomy/taxonomy.qzv
+```
