@@ -81,6 +81,19 @@ Saved Visualization to: ../analysis/250226_dada2/stats-dada2.qzv
 
 ## FeatureTable and FeatureData summaries
 
+```
+qiime feature-table summarize \
+  --i-table ../analysis/250226_dada2/table-dada2.qza \
+  --o-visualization ../analysis/250226_dada2/table-dada2.qzv \
+  --m-sample-metadata-file sample-metadata.tsv
+```
+
+stdout:
+```
+Saved Visualization to: ../analysis/250226_dada2/table-dada2.qzv
+```
+
+
 
 ## [Advanced] Generate a tree for phylogenetic diversity analyses
 ## [Advanced] Alpha and beta diversity analysis
