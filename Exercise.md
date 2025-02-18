@@ -1,4 +1,4 @@
-# 本演習の概要
+# 概要
 本演習では、細菌叢解析用統合解析プラットフォームである[QIIME2](https://qiime2.org/) (Bolyen et al., 2019) を用いて、16S rRNA遺伝子のアンプリコンシーケンシングデータを解析する。　　
 
 解析対象は、長野県で採集したササコナフキツノアブラムシ _Ceratovacuna japonica_ のサンプル（1齢普通幼虫、1齢兵隊幼虫、成虫）である。[Quick-16S NGS Library Prep Kit](https://zymoresearch.eu/products/quick-16s-ngs-library-prep-kit?srsltid=AfmBOoqEraPliL7Piqs7vkHVJeUxuxrDSRgz7QD6KQXvj0DY9QSTnOTc) (Zymo Research) を用いてライブラリを作成した。それらを、イルミナシーケンサーMiSeqでpaired end 251 bpずつシーケンシングした（unpublished data）。ポジティブコントロールとして、既知の組成から成るZymoBIOMICS Microbial Community DNA Standardを用いた。　　
@@ -8,14 +8,14 @@
 ## Data　
 リードファイルは、`~/data/`にある。`_R1`はRead1、`_R2`はRead2を意味する。
 
-* ZymoBIOMICS-standard: [ZymoBIOMICS Microbial Community DNA Standard](https://zymoresearch.eu/collections/zymobiomics-microbial-community-standards/products/zymobiomics-microbial-community-dna-standard) 純粋培養された8種の細菌と2種の真菌から抽出したDNAを既知の比率で混合調製した参照サンプル
 * Reproductive1stInstarNymph: ササコナフキツノアブラムシ1齢普通幼虫（生殖カースト）1匹の全身サンプル
 * Soldier1stInstarNymph: ササコナフキツノアブラムシ1齢兵隊幼虫1匹の全身サンプル
 * ReproductiveAdult: ササコナフキツノアブラムシ成虫（生殖カースト）1匹の全身サンプル
+* ZymoBIOMICS-standard: [ZymoBIOMICS Microbial Community DNA Standard](https://zymoresearch.eu/collections/zymobiomics-microbial-community-standards/products/zymobiomics-microbial-community-dna-standard) 純粋培養された8種の細菌と2種の真菌から抽出したDNAを既知の比率で混合調製した参照サンプル
 
 系統解析に用いるデータベースファイルは、`~/script/`にある。
 
-* silva-138-99-nb-classifier.qza: 
+* silva-138-99-nb-classifier.qza: [SILVA rRNA database](https://www.arb-silva.de/) のfull-length 16S rRNA配列を基に、事前に訓練されたNaive Bayes分類器
 
 # UNIX基本コマンド
 
@@ -130,8 +130,6 @@ stdout:
 Saved Visualization to: ../analysis/250226_dada2/rep-seqs-dada2.qzv
 ```
 
-## [Advanced] Generate a tree for phylogenetic diversity analyses
-## [Advanced] Alpha and beta diversity analysis
 ## Taxonomic analysis
 
 ```
