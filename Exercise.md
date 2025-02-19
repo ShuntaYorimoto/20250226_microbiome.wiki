@@ -45,16 +45,77 @@ ex) `/usr/shunta/exercise/data/genome.fasta`
 ex) `data/genome.fasta`  
 ex2) `../script/run_qiime2.sh`  
 
-「習うより慣れよ」。実際に自分でキーボードを叩いて理解していこう。その他、事前に伝えておくべきことは：
-* コマンドは改行キーで実行する
-* コマンドの入力は半角英数字および記号のみ使う
+「習うより慣れよ」ということで、実際に自分で手を動かして理解していこう。本演習では、身につけるためにもコピペではなく直打ちを推奨する。
 
 ## ディレクトリ内容を表示する (ls)
-### 書式: `ls [option] [path]`
-* `ls`: 
-* `ls data`: 
-* `ls ../`:
+**書式: `ls [option] [path]`**
+* `ls`: カレントディレクトリの内容を表示する
+* `ls data`: dataディレクトリの内容を表示する
+* `ls ../`:　親ディレクトリの内容を表示する
 
+ターミナルを開くと`username@hostname current_directory %`のように表示される（環境によって"%"の部分は"$"であることもある）。これはコマンド入力待ちの状態を表す。コマンドはReturnキーで実行する。コマンドの入力は半角英数字および記号のみを使うことに注意。  
+
+ホームディレクトリ上で`ls data`と入力し、Returnキーを押してみよう。そうすると、以下のように表示される。
+```
+% ls data/
+Manifest.tsv                   reads                          sample-metadata.tsv            silva-138-99-nb-classifier.qza
+```
+
+オプションを追加することで、コマンドの基本的な機能の変更・拡張をすることができる。ハイフン"-"に続けて既定の文字列を指定する。より細かい情報（ロング形式）を表示するため、`ls -l data`（数字の1ではなくアルファベットのエル）を実行してみよう。
+```
+% ls -l data/
+total 426280
+-rw-r--r--@  1 shntyrmt  staff       1254  2 18 18:35 Manifest.tsv
+drwxr-xr-x@ 10 shntyrmt  staff        320  2 18 17:48 reads
+-rw-r--r--@  1 shntyrmt  staff        585  2 18 18:53 sample-metadata.tsv
+-rw-r--r--@  1 shntyrmt  staff  218245868  2 18 15:28 silva-138-99-nb-classifier.qza
+```
+各項目の意味は左から：
+* ファイルの種類と権限
+* ハードリンク数
+* 所有者名
+* グループ名
+* ファイルサイズ（byte）
+* 最終更新日時
+* ファイル/ディレクトリ名  
+ここでは詳細の説明を割愛する。  
+
+複数のオプションを組み合わせることも可能である。`-h`オプションは、ファイルサイズを単位付きの短い数字で表示する。`ls -l -h data`または`ls -lh data`と実行してみよう。
+```
+% ls -lh data
+total 426280
+-rw-r--r--@  1 shntyrmt  staff   1.2K  2 18 18:35 Manifest.tsv
+drwxr-xr-x@ 10 shntyrmt  staff   320B  2 18 17:48 reads
+-rw-r--r--@  1 shntyrmt  staff   585B  2 18 18:53 sample-metadata.tsv
+-rw-r--r--@  1 shntyrmt  staff   208M  2 18 15:28 silva-138-99-nb-classifier.qza
+```
+
+よく使うコマンドの機能やオプションは覚えておくと良いが、全ては覚えていられない。そんな時に役立つのが`man`コマンドだ。
+
+## オンラインマニュアルを表示する (man)
+**書式: `man [option] command_name`**
+* `man ls`: `ls`コマンドのマニュアルを表示する
+
+```
+% man ls
+NAME
+     ls – list directory contents
+
+SYNOPSIS
+     ls [-@ABCFGHILOPRSTUWabcdefghiklmnopqrstuvwxy1%,] [--color=when] [-D format] [file ...]
+
+DESCRIPTION
+     For each operand that names a file of a type other than directory, ls displays its name as well as any requested, associated information.  For each operand that names a file of type directory, ls
+     displays the names of files contained within that directory, as well as any requested, associated information.
+:
+```
+`man`を終了するにはqキー (quit) を押す。
+
+## ディレクトリを作成する (mkdir)
+**書式: `mkdir [option] directory_name`**
+* `mkdir analysis`: analysisディレクトリを作成する  
+
+ホームディレクトリ上でanalysisディレクトリを新規に作成しよう。
 ```
 mkdir analysis
 ```
