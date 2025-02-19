@@ -19,7 +19,7 @@
 * Manifest.tsv: リードファイルがある絶対パスが記載されたタブ区切りテキスト
 * sample-metadata.tsv: サンプルのメタデータが記載されたタブ区切りテキスト
 
-# UNIX基本コマンド
+# UNIX入門
 UNIXは、AT&T社のベル研究所で開発されたマルチユーザー・マルチタスクのオペレーションシステム（OS）である。現在では、LinuxやmacOSなど様々なUNIX互換OSが普及している。私たちは普段コンピュータをマウスでクリックして視覚的・直感的に操作するが（GUI, Graphical User Interface）、UNIXではキーボードからコマンド（文字列）を入力して操作する（CUI, Character User Interface）。バイオインフォマティクス解析でUNIXが使われる理由として、以下が挙げられる：
 
 1. 次世代シーケンサーから得られる大規模なデータを効率的に処理できる
@@ -49,15 +49,11 @@ ex2) `../script/run_qiime2.sh`
 * コマンドは改行キーで実行する
 * コマンドの入力は半角英数字および記号のみ使う
 
-## ディレクトリの中身を見る (ls)
-1. カレントディレクトリの内容を表示する。
-```
-ls
-```
-2. 指定したディレクトリの内容を表示する。
-```
-ls data
-```
+## ディレクトリ内容を表示する (ls)
+### 書式: `ls [option] [path]`
+* `ls`: 
+* `ls data`: 
+* `ls ../`:
 
 ```
 mkdir analysis
@@ -190,3 +186,9 @@ stdout:
 ```
 Saved Visualization to: analysis/taxa-bar-plots.qzv
 ```
+
+# Reference
+## Web links
+* QIIME2: https://qiime2.org/
+## Textbook
+* 『新Linux/UNIX入門 第3版』SB Creative、林晴比古、ISBN: 978-4-7973-6984-7
