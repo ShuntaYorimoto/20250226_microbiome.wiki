@@ -70,7 +70,7 @@ drwxr-xr-x@ 10 shntyrmt  staff        320  2 18 17:48 reads
 -rw-r--r--@  1 shntyrmt  staff        585  2 18 18:53 sample-metadata.tsv
 -rw-r--r--@  1 shntyrmt  staff  218245868  2 18 15:28 silva-138-99-nb-classifier.qza
 ```
-各項目の意味は左から：
+各項目の意味は左から（詳細の説明は割愛）：
 * ファイルの種類と権限
 * ハードリンク数
 * 所有者名
@@ -78,7 +78,6 @@ drwxr-xr-x@ 10 shntyrmt  staff        320  2 18 17:48 reads
 * ファイルサイズ（byte）
 * 最終更新日時
 * ファイル/ディレクトリ名  
-ここでは詳細の説明を割愛する。  
 
 複数のオプションを組み合わせることも可能である。`-h`オプションは、ファイルサイズを単位付きの短い数字で表示する。`ls -l -h data`または`ls -lh data`と実行してみよう。
 ```
@@ -195,10 +194,36 @@ Reproductive1stInstarNymph_R1.fastq.gz  Reproductive1stInstarNymph_R2.fastq.gz  
 
 ".gz"拡張子は、`gzip`で圧縮されたアーカイブファイルであることを意味する。NGSデータは巨大であるため、圧縮して保存されることが多い。いちいち展開するのは面倒だしディスク容量を圧迫してしまう。そんな時に役立つのが`zless`コマンドだ。
 
-## テキストをページ単位で表示する (less)
-**書式: `less [option] fine_name`**  
-* `less genome.fasta`: genome.fastaファイルをページ単位で表示
-* `less -S genome.fasta`: 画面幅より長い行を折り返さずに表示する（オプションのSは大文字）
+## 圧縮ファイルの中身をページ単位で表示する (zless)
+**書式: `zless [option] fine_name`**  
+* `less genome.fasta.gz`: genome.fasta.gzファイルをページ単位で表示
+* `less -S genome.fasta.gz`: 画面幅より長い行を折り返さずに表示する（オプションのSは大文字）
+
+```
+% zless reads/Reproductive1stInstarNymph_R1.fastq.gz
+@M01037:80:000000000-G245Y:1:1101:15671:1867 1:N:0:GTAGAGGA+TTATGCGA
+CCTACGGGTGGCAGCAGTGGGGAATATTGCACAATGGGCGAAAGCCTGATGCAGCTATGCCGCGTGTATGAAGAAGGCCTTTGGGTTGTAAAGTACTTTCGTTAAGGAAGAAAAGTAGTAGACTAATAATCTTTTACTGTGACGTTACTTAAAGAAGAAGCACCGGCTAACTCCGTGCCAGCAGCCGCGGTAATACGGAGGGTGCTAGCGTTAATCAGAATTACTGGGCGTAAAGAGCACGTAGGTTGTTT
++
+>AA1>111ADDF10A0FGBGGGFGGHHHHHHHGGHHHHHGGEGGHHHHGHHGGHHHHHHGHGGGGGGHHHHHGHHHHHHHHHHGGGGCGHHHHHHHHHHHGHHHFFHHHHFGHHHHGHHHGHHHHHHHFHGHHHHHHHGHHHHGGGHGHHHEHGFHGHHHGHHHGGGGGGHHHHGHGGHHHGHGHHG@@GGGGGGG?BAB@?FFFFFFF@FFFFFFFEFFFFFFFBFEE@@@FFFFEFFF@FFFFFFFFFF
+:
+```
+
+今閲覧しているFASTQファイルは、NGSから得られる配列データを格納する標準的なファイル形式である。塩基配列情報と1塩基ごとの品質情報（Quality value）を1つのファイルで管理できる。上記ように、1つの配列（リード）につき4行で構成されている：
+
+1. 配列ID（@で始まる）: 機器名、レーン番号、座標などの情報を含む
+2. 塩基配列
+3. プラス記号（+）: "+"の後に配列IDを記載することもある（省略可能）
+4. クオリティスコア：各塩基の信頼性を示す。ASCII文字でエンコードされている。
+
+このFASTQのように、次世代シーケンサー解析ではさまざまなデータフォーマットが存在する。データフォマットとは、データを記録・保存する際の規則的な形式のことである。これらの標準フォーマットを使用することで、異なる研究機関・研究者間でのデータ共有やNGS解析ツールの開発を効率よく正確に行える。そのため、各フォーマットの基本的な構造と意味を理解することは、バイオインフォマティクス解析において必須のスキルとなっている。
+
+## 今後のUNIX学習の指針
+ここでは、本演習に必要最低限なUNIXコマンドや概念を紹介した。この他にも基本コマンドとして：  
+  `cat`, `head`, `tail`, `cp`, `mv`, `rm`, `wc`, `ln`, `sort`, `uniq`, `chmod`, `grep`, `sed`, `awk`, `gzip`, `tar`, `top`, `ssh`, `scp`  
+等、枚挙に枚挙に遑がない。また、その他重要な概念として：  
+  ワイルドカード、ファイル・ディレクトリのアクセス権、リダイレクション、パイプ、シェルスクリプト、コマンドサーチパス、.bash_profileファイル、正規表現  
+等が挙げられる。  
+これらの習得には時間を要すが、一度マスターすればデータの扱いが格段に楽になる。本ページの末尾に掲載したReferencesなどを参考に、継続的な学習を推奨する。
 
 # QIIME2を用いた細菌叢解析
 
@@ -328,8 +353,9 @@ stdout:
 Saved Visualization to: analysis/taxa-bar-plots.qzv
 ```
 
-# Reference
+# References
 ## Web links
 * QIIME2: https://qiime2.org/
+* NIBB GITC NGS解析入門: https://github.com/nibb-unix
 ## Textbook
 * 『新Linux/UNIX入門 第3版』SB Creative、林晴比古、ISBN: 978-4-7973-6984-7
