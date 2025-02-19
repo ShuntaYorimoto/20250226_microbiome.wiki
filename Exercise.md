@@ -113,12 +113,92 @@ DESCRIPTION
 
 ## ディレクトリを作成する (mkdir)
 **書式: `mkdir [option] directory_name`**
-* `mkdir analysis`: analysisディレクトリを作成する  
+* `mkdir tmp`: tmpディレクトリを作成する  
 
-ホームディレクトリ上でanalysisディレクトリを新規に作成しよう。
+ホームディレクトリ上でtmpディレクトリを新規に作成しよう。
 ```
-mkdir analysis
+% mkdir tmp
 ```
+
+`ls`コマンドでtmpディレクトリが作成されているか確認しよう。
+```
+% ls
+data   tmp
+```
+
+ディレクトリを削除するときは`rmdir`コマンドを使う。
+```
+% rmdir tmp
+```
+
+## 作業ディレクトリの移動と表示 (cd, pwd)
+**書式: `pwd`**  
+**書式: `cd [path]`**
+* `pwd`: カレントディレクトリを表示（Print Working Directory）
+* `cd`: ホームディレクトリに移動（Change Directory）
+* `cd data`: dataディレクトリに移動
+* `cd ../`: 親ディレクトリに移動
+
+カレントディレクトリがホームディレクトリ上であることを確認しよう。その後、dataディレクトリに移動し、カレントディレクトリが変更されているか確認しよう。
+```
+% pwd
+/usr/shntyrmt
+% cd data
+% pwd
+/usr/shntyrmt/data
+```
+
+## テキストをページ単位で表示する (less)
+**書式: `less [option] fine_name`**  
+* `less genome.fasta`: genome.fastaファイルをページ単位で表示
+* `less -S genome.fasta`: 画面幅より長い行を折り返さずに表示する（オプションのSは大文字）
+
+dataディレクトリにあるsample-metadata.tsvファイルの中身を見てみよう。`-S`オプションをつけた時との違いを確認しよう（ターミナルの画面の大きさによって表示が異なる）。`less`を終了するにはqキー (quit) を押す。
+```
+% pwd
+/usr/shntyrmt/data
+% less sample-metadata.tsv
+#SampleID       host_species    host_sex        host_age        host_caste      host_body_site  sample_size     collected_by    collection_year
+#q2:types       categorical     categorial      categorical     categorical     categorial      numeric categorial      numeric
+Reproductive1stInstarNymph      Ceratovacuna japonica   female  1st-instar      reproductive    whole body      1       Shunta Yorimoto 2018
+ReproductiveAdult       Ceratovacuna japonica   female  adult   reproductive    whole body      1       Shunta Yorimoto 2018
+Soldier1stInstarNymph   Ceratovacuna japonica   female  1st-instar      soldier whole body      1       Shunta Yorimoto 2018
+ZymoBIOMICS-standard    NA      NA      NA      NA      NA      NA      Shunta Yorimoto 2018
+sample-metadata.tsv (END)
+% less -S sample-metadata.tsv
+#SampleID       host_species    host_sex        host_age        host_caste      host_body_site  sample_size     collected_by    collection_year
+#q2:types       categorical     categorial      categorical     categorical     categorial      numeric categorial      numeric
+Reproductive1stInstarNymph      Ceratovacuna japonica   female  1st-instar      reproductive    whole body      1       Shunta Yorimoto 2018
+ReproductiveAdult       Ceratovacuna japonica   female  adult   reproductive    whole body      1       Shunta Yorimoto 2018
+Soldier1stInstarNymph   Ceratovacuna japonica   female  1st-instar      soldier whole body      1       Shunta Yorimoto 2018
+ZymoBIOMICS-standard    NA      NA      NA      NA      NA      NA      Shunta Yorimoto 2018
+sample-metadata.tsv (END)
+```
+
+UNIXには入力補完機能（tabキー）が存在する。キーボード入力の省略や複雑なファイル名の入力ミス防止にもなる。コマンド名にも使える。
+```
+% less reads/Re
+# ここまで入力してtabキーを押すと、
+% less reads/Reproductive
+# 一意に決まらない場合は、上記のように一意になるところまでを展開する。ここで再度tabキーを押すと、候補の一覧を表示できる。
+% less reads/Reproductive
+Reproductive1stInstarNymph_R1.fastq.gz  Reproductive1stInstarNymph_R2.fastq.gz  ReproductiveAdult_R1.fastq.gz           ReproductiveAdult_R2.fastq.gz
+```
+
+次に、本演習で扱う生リードファイルの中身を見てみよう。readsディレクトリにあるReproductive1stInstarNymph_R1.fastq.gzを`less`コマンドで開こうとすると、「これ、バイナリファイルだと思うんだけど、本当に見るの？」と聞かれる。yキー（yes）を押すと、ヒトには理解できない文字列が表示される。
+```
+% less -S reads/Reproductive1stInstarNymph_R1.fastq.gz 
+"reads/Reproductive1stInstarNymph_R1.fastq.gz" may be a binary file.  See it anyway?
+^_<8B>^H^D^@^@^@^@^@<FF>^F^@BC^B^@H <ED><9D><C9>~<E3>8<92><87><EF><F5>^T}<EF><9F>-nZhg<9A>ESCH<EA>2s<F2>e<DE><FF>E^F<FF><88><C0>JJ^D<DD>άj)<A3>J^R^PX(+<BE>^L<AC>^D<DB><FF><C9><F2><AC><<BF>]<B2><B7><CC><C8><CB>\T<C7><FF>{<CB><DF><F2><<D3>o<C7><D3>Y<BF>_N<E7>^?<E5>o<FF><FB><96><BD>͟<DD><DC><CD>s<F7><EF><CF><CF><EE>s^^<E6><EE><AF>a<F8><EC><86>y<9E>?<E7>y<E8><F0><BF>^N<E8>^L<9D>N<D7>^Y<BA>A<87>t\<E7><EC>t<EA><F0>9<A3><98>^NQ<F1>A<EB>?g^Du<A2><FE>^_^Y><91><FD>^SZ<AD><D0>Uk<85><CE><F4><89>T<CA>DZ<FA>^Z<BA><8E>^N<FF>#^K2<EA><AA>:<CA>: ;U<88>kv<FA>2<B8><9E>V^O<B8><DC><C0>_<93>.<8E><AB><D0><D7><EF><E8>/й<F0><8D><A8>R^T<E6>j<F1><ED><<B9>BT<86>K<D3><F7><FB><FC><FC><EB><DF>^?}t]<FE><91><E7>y<A7>Ԕg]6ͽ<CE>?<CD><F3><95>E^B<F3><rh<B6>*^]<C4>^Oe2<B0><8E><82>tA^W<A7><B4>iBh2u<D8><FC><93>^Mq<92><AE>^N<81><F1>:s
+<BD><EC>epI<FE><D0>om<CB>       s<D3>w}<DB>L,<AD>|<8E><F2><D9>O<E3>ض<A4><85><CA>$k<F9><AB><DD><C6><E7>\d<95><C6><E7>\o<E2><83>?<9A><C8>x*|<B4><BA><E9>4><F9><C7>G;6^_C<AE><F1>A<C5>bScg<FA>y&<87><8E><A4><91><D8>L^N^A֊<82><E3>$^S<BF><E9><FF>(<E4>%<AC><89>!<A0>^Q󇢕^F<99><A9>_<E2>cK<EB>^P<CA>K<D4>^F<D2><F0><A9><CA><E2><AC><F1><A9>O<9B><F8><C0><F8>^O<EF>}<90>7<F4>>^_]<8E><FF><B4><FB><E9><F2>l<D4>V<85><F7>q<94>^X^L|<9D>^U<D2<D2><DE>P<FB>qy<F9>^R<C7>EPP<80>%we<94><D6><C7>9Z<F9><E2>V^V<F8>xb<F0><E9>^Cm^R><F5>E{<9F>:+<93><F0>yN<EF><F3>QveѩB<FF><A4><F8>!<C8>1X۱<90><85>"<D5>^W<F0><E1>w^GFD^Q5<87>AV<A3>\ǧ5>L#o<D0>^H^Qa<E9>{<AB><F5><92>S<F0><B9>h<F7><A3><F1>)<8F>^?<F0><B9><81>O<DF>w]<AB>4><A8><U+008A>1<9E>Ț<EE>^K<F8>l
+```
+
+".gz"拡張子は、`gzip`で圧縮されたアーカイブファイルであることを意味する。NGSデータは巨大であるため、圧縮して保存されることが多い。いちいち展開するのは面倒だしディスク容量を圧迫してしまう。そんな時に役立つのが`zless`コマンドだ。
+
+## テキストをページ単位で表示する (less)
+**書式: `less [option] fine_name`**  
+* `less genome.fasta`: genome.fastaファイルをページ単位で表示
+* `less -S genome.fasta`: 画面幅より長い行を折り返さずに表示する（オプションのSは大文字）
 
 # QIIME2を用いた細菌叢解析
 
