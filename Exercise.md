@@ -236,7 +236,7 @@ QIIME2 (Quantitative Insights Into Microbial Ecology 2, チャイムツーと読
 ## Core concepts of data files: QIIME2 artifacts and visualizations
 QIIME2特有のデータファイル形式として、 QIIME2 artifacts（拡張子`.qza`）とVisualizations（拡張子`.qzv`）が存在する。
 * QIIME2 artifacts: QIIME2で生成されるデータ。データ本体とメタデータ（データの種類、形式、生成過程などの情報）が含まれる。言わばQIIME2システム内での「共通言語」のようなもので、FASTQデータ等から _QIIME2 artifacts_ に変換し、以後の解析を進める。
-* Visualizations: 解析結果の表示形式。統計量の表、インタラクティブな可視化、静的画像など様々な形式でQIIME2 artifactsに含まれるデータを視覚的に表現する。 専用のウェブサイトQIIME2 View (https://view.qiime2.org/) で閲覧でき、QIIME2をインストールしていない共同研究者とも容易に共有することができる。最終出力であるため、次の解析の入力としては使用できない。
+* Visualizations: 解析結果の表示形式。統計量の表、インタラクティブな可視化、静的画像など様々な形式でQIIME2 artifactsに含まれるデータを視覚的に表現する。最終出力であるため、次の解析の入力としては使用できない。Visualizationsの中身は、専用のウェブサイトQIIME2 View (https://view.qiime2.org/) で閲覧できる。QIIME2 Viewはクライアントサイドのアプリケーションとして動作する、つまりユーザーのローカルマシン（ブラウザ）上で`.qza`や`.qzv`ファイルが処理されるため、データがインターネット上のサーバーに送信されることがなく、未公開データの機密性を保持できる。また、QIIME2をインストールしていない共同研究者とも容易に共有することができる。
 
 ## Importing data
 
