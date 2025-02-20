@@ -48,7 +48,7 @@ ex2) `../script/run_qiime2.sh`
 「習うより慣れよ」ということで、実際に自分で手を動かして理解していこう。本演習では、身につけるためにもコピペではなく直打ちを推奨する。
 
 ## ディレクトリ内容を表示する (ls)
-**書式: `ls [option] [path]`**
+**書式: `ls [option] [path]`** (list)
 * `ls`: カレントディレクトリの内容を表示する
 * `ls data`: dataディレクトリの内容を表示する
 * `ls ../`:　親ディレクトリの内容を表示する
@@ -92,7 +92,7 @@ drwxr-xr-x@ 10 shntyrmt  staff   320B  2 18 17:48 reads
 よく使うコマンドの機能やオプションは覚えておくと良いが、全ては覚えていられない。そんな時に役立つのが`man`コマンドだ。
 
 ## オンラインマニュアルを表示する (man)
-**書式: `man [option] command_name`**
+**書式: `man [option] command_name`** (manual)
 * `man ls`: `ls`コマンドのマニュアルを表示する
 
 ```
@@ -111,7 +111,7 @@ DESCRIPTION
 `man`を終了するにはqキー (quit) を押す。
 
 ## ディレクトリを作成する (mkdir)
-**書式: `mkdir [option] directory_name`**
+**書式: `mkdir [option] directory_name`** (make directory)
 * `mkdir tmp`: tmpディレクトリを作成する  
 
 ホームディレクトリ上でtmpディレクトリを新規に作成しよう。
@@ -125,16 +125,16 @@ DESCRIPTION
 data   tmp
 ```
 
-ディレクトリを削除するときは`rmdir`コマンドを使う。
+ディレクトリを削除するときは`rmdir`コマンドを使う (remove directory)。
 ```
 % rmdir tmp
 ```
 
 ## 作業ディレクトリの移動と表示 (cd, pwd)
-**書式: `pwd`**  
-**書式: `cd [path]`**
-* `pwd`: カレントディレクトリを表示（Print Working Directory）
-* `cd`: ホームディレクトリに移動（Change Directory）
+**書式: `pwd`** （Print Working Directory）
+**書式: `cd [path]`**（Change Directory）
+* `pwd`: カレントディレクトリを表示
+* `cd`: ホームディレクトリに移動
 * `cd data`: dataディレクトリに移動
 * `cd ../`: 親ディレクトリに移動
 
@@ -148,7 +148,7 @@ data   tmp
 ```
 
 ## テキストをページ単位で表示する (less)
-**書式: `less [option] fine_name`**  
+**書式: `less [option] fine_name`** (opposite of more)
 * `less genome.fasta`: genome.fastaファイルをページ単位で表示
 * `less -S genome.fasta`: 画面幅より長い行を折り返さずに表示する（オプションのSは大文字）
 
@@ -196,8 +196,8 @@ Reproductive1stInstarNymph_R1.fastq.gz  Reproductive1stInstarNymph_R2.fastq.gz  
 
 ## 圧縮ファイルの中身をページ単位で表示する (zless)
 **書式: `zless [option] fine_name`**  
-* `less genome.fasta.gz`: genome.fasta.gzファイルをページ単位で表示
-* `less -S genome.fasta.gz`: 画面幅より長い行を折り返さずに表示する（オプションのSは大文字）
+* `zless genome.fasta.gz`: genome.fasta.gzファイルをページ単位で表示
+* `zless -S genome.fasta.gz`: 画面幅より長い行を折り返さずに表示する（オプションのSは大文字）
 
 ```
 % zless reads/Reproductive1stInstarNymph_R1.fastq.gz
@@ -217,9 +217,16 @@ CCTACGGGTGGCAGCAGTGGGGAATATTGCACAATGGGCGAAAGCCTGATGCAGCTATGCCGCGTGTATGAAGAAGGCCT
 
 このFASTQのように、次世代シーケンサー解析ではさまざまなデータフォーマットが存在する。データフォマットとは、データを記録・保存する際の規則的な形式のことである。これらの標準フォーマットを使用することで、異なる研究機関・研究者間でのデータ共有やNGS解析ツールの開発を効率よく正確に行える。そのため、各フォーマットの基本的な構造と意味を理解することは、バイオインフォマティクス解析において必須のスキルとなっている。
 
+## コンピュータ間でファイルを安全に転送する (scp)
+**書式: `scp [option] source target`** （Secure Copy）
+* `scp genome.fasta username@remote_host:/home/shntyrmt/data/`: ローカルマシンのカレントディレクトリにあるgenome.fastaファイルをリモートマシンのdataディレクトリにコピーする
+* `scp username@remote_host:/home/shntyrmt/analysis/results.txt .`: リモートマシンのanalysisディレクトリにあるresults.txtファイルをローカルマシンのカレントディレクトリにコピーする  
+
+scpを実行するとパスワード入力を求められるので、パスワードを入力する（入力時にパスワードは画面に表示されない）。本演習で頻繁に使う。
+
 ## 今後のUNIX学習の指針
 ここでは、本演習に必要最低限なUNIXコマンドや概念を紹介した。この他にも基本コマンドとして、
-`cat`, `head`, `tail`, `cp`, `mv`, `rm`, `wc`, `ln`, `sort`, `uniq`, `chmod`, `grep`, `sed`, `awk`, `gzip`, `tar`, `top`, `ssh`, `scp`
+`cat`, `head`, `tail`, `cp`, `mv`, `rm`, `wc`, `cut`, `ln`, `sort`, `uniq`, `chmod`, `grep`, `sed`, `awk`, `gzip`, `tar`, `top`
 等、枚挙に遑がない。また、その他重要な概念として、
 ワイルドカード、ファイル・ディレクトリのアクセス権、リダイレクション、パイプ、シェルスクリプト、コマンドサーチパス、正規表現等が挙げられる。これらの習得には時間を要すが、一度マスターすればデータの扱いが格段に楽になる。本ページの末尾に掲載したReferencesなどを参考に、継続的な学習を推奨する。
 
