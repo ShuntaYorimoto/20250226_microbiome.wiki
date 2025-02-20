@@ -104,8 +104,15 @@ SYNOPSIS
      ls [-@ABCFGHILOPRSTUWabcdefghiklmnopqrstuvwxy1%,] [--color=when] [-D format] [file ...]
 
 DESCRIPTION
-     For each operand that names a file of a type other than directory, ls displays its name as well as any requested, associated information.  For each operand that names a file of type directory, ls
-     displays the names of files contained within that directory, as well as any requested, associated information.
+     For each operand that names a file of a type other than directory, ls displays its name as well as any requested, associated information. For each operand that names a file of type directory, ls displays the names of files contained within that directory, as well as any requested, associated information.
+
+     If no operands are given, the contents of the current directory are displayed. If more than one operand is given, non-directory operands are displayed first; directory and non-directory operands are sorted separately and in lexicographical order.
+
+     The following options are available:
+
+     -@      Display extended attribute keys and sizes in long (-l) output.
+
+     -A      Include directory entries whose names begin with a dot (‘.’) except for . and ...  Automatically set for the super-user unless -I is specified.
 :
 ```
 `man`を終了するにはqキー (quit) を押す。
@@ -234,11 +241,27 @@ scpを実行するとパスワード入力を求められるので、パスワ�
 QIIME2 (Quantitative Insights Into Microbial Ecology 2, チャイムツーと読む) は、生データ処理から代表配列の決定、多様性解析、系統解析、データの可視化など様々な機能を提供する、マイクロバイオーム（microbiome, 微生物叢）の解析に特化したオープンソースのバイオインフォマティクスプラットフォームである。特徴として、全ての解析過程が記録され再現可能なデータ追跡システムを備えている。また、様々な解析ツールをQIIME2プラグインとして追加し機能拡張することができる。QIIME2論文（Bolyen et al., 2019, _Nature Biotechnology_）の被引用数は2025年2月20日時点で17,377となっており、マイクロバイオーム研究における標準的な解析ツールとして広く利用されている。
 
 ## Core concepts of data files: QIIME2 artifacts and visualizations
-QIIME2特有のデータファイル形式として、 QIIME2 artifacts（拡張子`.qza`）とVisualizations（拡張子`.qzv`）が存在する。
-* QIIME2 artifacts: QIIME2で生成されるデータ。データ本体とメタデータ（データの種類、形式、生成過程などの情報）が含まれる。言わばQIIME2システム内での「共通言語」のようなもので、FASTQデータ等からQIIME2 artifactsに変換し、以後の解析を進める。
-* Visualizations: 解析結果の表示形式。統計量の表、インタラクティブな可視化、静的画像など様々な形式でQIIME2 artifactsに含まれるデータを視覚的に表現する。最終出力であるため、次の解析の入力としては使用できない。Visualizationsの中身は、専用のウェブサイトQIIME2 View (https://view.qiime2.org/) で閲覧できる。QIIME2 Viewはクライアントサイドのアプリケーションとして動作する、つまりユーザーのローカルマシン（ブラウザ）上で`.qza`や`.qzv`ファイルが処理されるため、データがインターネット上のサーバーに送信されることがなく、未公開データの機密性を保持できる。また、QIIME2をインストールしていない共同研究者とも容易に共有することができる。
+QIIME2特有のデータファイル形式として、 artifacts（拡張子`.qza`）とvisualizations（拡張子`.qzv`）が存在する。
+* artifacts: QIIME2で生成されるデータ。データ本体とメタデータ（データの種類、形式、生成過程などの情報）が含まれる。言わばQIIME2システム内での「共通言語」のようなもので、FASTQデータ等からartifactsに変換し、以後の解析を進める。
+* visualizations: 解析結果の表示形式。統計量の表、インタラクティブな可視化、静的画像など様々な形式でartifactsに含まれるデータを視覚的に表現する。最終出力であるため、次の解析の入力としては使用できない。visualizationsの中身は、専用のウェブサイトQIIME2 View (https://view.qiime2.org/) で閲覧できる。QIIME2 Viewはクライアントサイドのアプリケーションとして動作する、つまりユーザーのローカルマシン（ブラウザ）上で`.qza`や`.qzv`ファイルが処理されるため、データがインターネット上のサーバーに送信されることがなく、未公開データの機密性を保持できる。また、QIIME2をインストールしていない共同研究者とも容易に共有することができる。
 
 ## Importing data
+さて、前説はこれくらいにして本題に入ろう。まず、リードファイルをartifacts形式に変換する。この作業は、入力ファイルのデータ形式や内容、ファイル名の付け方によって使用するオプションが異なる。 
+ 
+現在のNGSでは、複数のサンプルに固有のバーコード（インデックス配列）を付与し、1回のシーケンス実行（ラン）で同時に処理することが一般的である。このように混合された状態をmultiplexedデータと呼び、バーコード情報を用いて各サンプルのデータを仕分けた状態をdemultiplexedデータと呼ぶ。近年は、公共データベースやシーケンス業者からの納品時点で、demultiplexed形式のデータとなっていることが標準的である。  
+
+本演習で用いるデータは、demultiplexed形式である。この形式のデータを入力する場合、"Manifest file"の使用が推奨される。"Manifest file"は、タブ区切り形式（.tsv）のテキストファイルで、サンプルIDと対応するFASTQファイルの絶対パスを関連付ける。では、すでに用意されている`~/data/Manifest.tsv`の内容を確認してみよう。ホームディレクトリ上で`less`コマンドを使用して内容を表示する。
+
+```
+less -S data/Manifest.tsv
+sample-id	forward-absolute-filepath	reverse-absolute-filepath
+Reproductive1stInstarNymph	/Users/shntyrmt/data/reads/Reproductive1stInstarNymph_R1.fastq.gz	/Users/shntyrmt/data/reads/Reproductive1stInstarNymph_R2.fastq.gz
+ReproductiveAdult	/Users/shntyrmt/data/reads/ReproductiveAdult_R1.fastq.gz	/Users/shntyrmt/data/reads/ReproductiveAdult_R2.fastq.gz
+Soldier1stInstarNymph	/Users/shntyrmt/data/reads/Soldier1stInstarNymph_R1.fastq.gz	/Users/shntyrmt/data/reads/Soldier1stInstarNymph_R2.fastq.gz
+ZymoBIOMICS-standard	/Users/shntyrmt/data/reads/ZymoBIOMICS-standard_R1.fastq.gz	/Users/shntyrmt/data/reads/ZymoBIOMICS-standard_R2.fastq.gz
+```
+
+では、リードファイルをartifacts形式に変換しよう。
 
 ```
 qiime tools import \
@@ -247,31 +270,47 @@ qiime tools import \
   --output-path analysis/paired-end-demux.qza \
   --input-format PairedEndFastqManifestPhred33V2
 ```
+
+* `--type TEXT`: 作成されるartifactsの形式を指定する。今回はpaired-endのFASTQファイルのため、`'SampleData[PairedEndSequencesWithQuality]'`と入力する。
+* `--input-path PATH`: 入力すべきファイルまたはディレクトリのパスを指定する。今回は各サンプルの絶対パスが書かれている`data/Manifest.tsv`と入力する。
+* `--output-path PATH`: artifactsの出力先を指定する。今回はanalysisディレクトリに、`paired-end-demux.qza`という名前で保存する。
+* `--input-format TEXT`: 入力ファイルの形式を指定する。今回はpaired-endのdemultiplexedしたFASTQファイルのため、`PairedEndFastqManifestPhred33V2`と入力する。  
+
+上記のコマンドが問題なく実行された場合は、標準出力（standard output, stdout）に以下の文言が出力される。  
 stdout:
 ```
 Imported Manifest.tsv as PairedEndFastqManifestPhred33V2 to analysis/paired-end-demux.qza
 ```
+
+多くのソフトウェアは、`-h`や`--help`オプションを追加するとそのコマンドの使い方を教えてくれる。本演習では必要最低限のオプションのみ解説するが、原文の確認や他のオプションを調べたい場合は、以下のように実行すると良い。
+
+```
+qiime tools import --help
+```
+
+出力されたartifactsからvisualizationsを作成しよう。
 
 ```
 qiime demux summarize \
   --i-data analysis/paired-end-demux.qza \
   --o-visualization analysis/paired-end-demux.qzv
 ```
+
+* `--i-data ARTIFACT`: demultiplexedした配列情報を含むartifactsのパスを指定する。
+* `--o-visualization VISUALIZATION`: 可視化した結果の出力先を指定する。  
+
 stdout:
 ```
 Saved Visualization to: analysis/paired-end-demux.qzv
 ```
 
-サーバ上のファイルをローカルにダウンロードする場合は、ローカル環境で`scp`コマンドを用いる。
+サーバ上にある`paired-end-demux.qzv`をローカルにダウンロードする場合は、ローカル環境で`scp`コマンドを用いる。
+
 ```
-scp [username]@[IP address]:/path/to/file.txt /path/to/local_directory
-```
-今回の場合は、
-```
-scp [username]@[IP address]:/home/[username]/analysis/250226_import/paired-end-demux.qzv ./
+scp username@remote_host:/home/username/analysis/paired-end-demux.qzv ./
 ```
 
-[QIIME2 View](https://view.qiime2.org/)に`paired-end-demux.qzv`をdrag&dropし、入力ファイルの統計量を確認する。
+[QIIME2 View](https://view.qiime2.org/)に`paired-end-demux.qzv`をdrag&dropし、入力ファイルの統計量を眺めてみよう。
 
 ## Sequence quality control and feature table construction with DADA2 option
 
