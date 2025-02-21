@@ -3,4 +3,5 @@
 
 ## Hands-on演習
 * [[Preparation]]: UNIX環境の準備
+* [[UNIX_basic]]: UNIX入門
 * [[Exercise]]: QIIME2を用いた細菌叢解析
