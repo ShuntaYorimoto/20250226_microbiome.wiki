@@ -35,7 +35,7 @@ QIIME2特有のデータファイル形式として、 artifacts（拡張子`.qz
 本演習で用いるデータは、demultiplexed形式である。この形式のデータを入力する場合、"Manifest file"の使用が推奨される。"Manifest file"は、タブ区切り形式（.tsv）のテキストファイルで、サンプルIDと対応するFASTQファイルの絶対パスを関連付ける。では、すでに用意されている`~/data/Manifest.tsv`の内容を確認してみよう。ホームディレクトリ上で`less`コマンドを使用して内容を表示する。
 
 ```
-less -S data/Manifest.tsv
+% less -S data/Manifest.tsv
 sample-id	forward-absolute-filepath	reverse-absolute-filepath
 Reproductive1stInstarNymph	/Users/shntyrmt/data/reads/Reproductive1stInstarNymph_R1.fastq.gz	/Users/shntyrmt/data/reads/Reproductive1stInstarNymph_R2.fastq.gz
 ReproductiveAdult	/Users/shntyrmt/data/reads/ReproductiveAdult_R1.fastq.gz	/Users/shntyrmt/data/reads/ReproductiveAdult_R2.fastq.gz
@@ -43,10 +43,15 @@ Soldier1stInstarNymph	/Users/shntyrmt/data/reads/Soldier1stInstarNymph_R1.fastq.
 ZymoBIOMICS-standard	/Users/shntyrmt/data/reads/ZymoBIOMICS-standard_R1.fastq.gz	/Users/shntyrmt/data/reads/ZymoBIOMICS-standard_R2.fastq.gz
 ```
 
+解析結果を保存するディレクトリを作成しよう。ホームディレクトリ上で`mkdir`コマンドを使用してanalysisディレクトリを作成する。
+```
+% mkdir analysis
+```
+
 では、リードファイルをartifacts形式に変換しよう。
 
 ```
-qiime tools import \
+% qiime tools import \
   --type 'SampleData[PairedEndSequencesWithQuality]' \
   --input-path data/Manifest.tsv \
   --output-path analysis/paired-end-demux.qza \
@@ -67,13 +72,13 @@ Imported Manifest.tsv as PairedEndFastqManifestPhred33V2 to analysis/paired-end-
 多くのソフトウェアは、`-h`や`--help`オプションを追加するとそのコマンドの使い方を教えてくれる。本演習では必要最低限のオプションのみ解説するが、原文の確認や他のオプションを調べたい場合は、以下のように実行すると良い。
 
 ```
-qiime tools import --help
+% qiime tools import --help
 ```
 
 出力されたartifactsからvisualizationsを作成しよう。
 
 ```
-qiime demux summarize \
+% qiime demux summarize \
   --i-data analysis/paired-end-demux.qza \
   --o-visualization analysis/paired-end-demux.qzv
 ```
@@ -89,7 +94,7 @@ Saved Visualization to: analysis/paired-end-demux.qzv
 サーバ上にある`paired-end-demux.qzv`をローカルにダウンロードする場合は、ローカル環境で`scp`コマンドを用いる。
 
 ```
-scp username@remote_host:/home/username/analysis/paired-end-demux.qzv ./
+% scp username@remote_host:/home/username/analysis/paired-end-demux.qzv ./
 ```
 
 [QIIME2 View](https://view.qiime2.org/)に`paired-end-demux.qzv`をdrag&dropし、入力ファイルの統計量を眺めてみよう。
@@ -106,7 +111,7 @@ scp username@remote_host:/home/username/analysis/paired-end-demux.qzv ./
 QIIME2 Viewで`paired-end-demux.qzv`の"Interactive Quality Plot"を確認すると、forward, reverseともに251塩基目でQuality scoreの低下が見られることがわかる。また、"[Quick-16S™ NGS Library Prep Kit INSTRUCTION MANUAL](https://files.zymoresearch.com/protocols/_d6400_quick-16s_ngs_library_prep_kit.pdf)"を確認すると、V3-V4領域を増幅する際のプライマー配列長は、forwardが16 bp、reverseが24 bpと記載されている。これらの情報をもとにパラメータを設定し、DADA2による解析を実行しよう。
 
 ```
-qiime dada2 denoise-paired \
+% qiime dada2 denoise-paired \
   --i-demultiplexed-seqs analysis/paired-end-demux.qza \
   --p-trim-left-f 16 \
   --p-trim-left-r 24 \
@@ -136,7 +141,7 @@ Saved SampleData[DADA2Stats] to: analysis/stats-dada2.qza
 ```
 
 ```
-qiime metadata tabulate \
+% qiime metadata tabulate \
   --m-input-file analysis/stats-dada2.qza \
   --o-visualization analysis/stats-dada2.qzv
 ```
@@ -148,7 +153,7 @@ Saved Visualization to: analysis/stats-dada2.qzv
 ## FeatureTable and FeatureData summaries
 
 ```
-qiime feature-table summarize \
+% qiime feature-table summarize \
   --i-table analysis/table-dada2.qza \
   --o-visualization analysis/table-dada2.qzv \
   --m-sample-metadata-file data/sample-metadata.tsv
@@ -160,7 +165,7 @@ Saved Visualization to: analysis/table-dada2.qzv
 ```
 
 ```
-qiime feature-table tabulate-seqs \
+% qiime feature-table tabulate-seqs \
   --i-data analysis/rep-seqs-dada2.qza \
   --o-visualization analysis/rep-seqs-dada2.qzv
 ```
@@ -173,7 +178,7 @@ Saved Visualization to: analysis/rep-seqs-dada2.qzv
 ## Taxonomic analysis
 
 ```
-qiime feature-classifier classify-sklearn \
+% qiime feature-classifier classify-sklearn \
   --i-classifier data/silva-138-99-nb-classifier.qza \
   --i-reads analysis/rep-seqs-dada2.qza \
   --o-classification analysis/taxonomy.qza
@@ -184,7 +189,7 @@ Saved FeatureData[Taxonomy] to: analysis/taxonomy.qza
 ```
 
 ```
-qiime metadata tabulate \
+% qiime metadata tabulate \
   --m-input-file analysis/taxonomy.qza \
   --o-visualization analysis/taxonomy.qzv
 ```
@@ -194,7 +199,7 @@ Saved Visualization to: analysis/taxonomy.qzv
 ```
 
 ```
-qiime taxa barplot \
+% qiime taxa barplot \
   --i-table analysis/table-dada2.qza \
   --i-taxonomy analysis/taxonomy.qza \
   --m-metadata-file data/sample-metadata.tsv \
@@ -208,6 +213,3 @@ Saved Visualization to: analysis/taxa-bar-plots.qzv
 # References
 ## Web links
 * QIIME2: https://qiime2.org/
-* NIBB GITC NGS解析入門: https://github.com/nibb-unix
-## Textbook
-* 『新Linux/UNIX入門 第3版』SB Creative、林晴比古、ISBN: 978-4-7973-6984-7
