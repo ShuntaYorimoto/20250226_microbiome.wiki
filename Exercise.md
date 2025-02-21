@@ -152,13 +152,17 @@ stdout:
 Saved Visualization to: analysis/stats-dada2.qzv
 ```
 
-サーバ上にある`stats-dada2.qzv`をローカルにダウンロードし、[QIIME2 View](https://view.qiime2.org/)でDADA2の結果を眺めてみよう。
+サーバ上にある`stats-dada2.qzv`をローカルにダウンロードし、[QIIME2 View](https://view.qiime2.org/)でDADA2の品質管理処理の結果を眺めてみよう。
 
 ```
 % scp username@remote_host:/home/username/analysis/stats-dada2.qzv ./
 ```
 
+各サンプルのリード数が処理前後でどの程度変化したかを注意深く観察しよう。著しく減少している場合、以降の解析結果の信頼性に影響を与える可能性がある。その場合は、プライマー配列の残存やquality filteringの閾値が厳しすぎないかどうかなど、原因を検討する必要がある。
+
 ## FeatureTable and FeatureData summaries
+
+After the quality filtering step completes, you’ll want to explore the resulting data. You can do this using the following two commands, which will create visual summaries of the data. The feature-table summarize command will give you information on how many sequences are associated with each sample and with each feature, histograms of those distributions, and some related summary statistics. The feature-table tabulate-seqs command will provide a mapping of feature IDs to sequences, and provide links to easily BLAST each sequence against the NCBI nt database. The latter visualization will be very useful later in the tutorial, when you want to learn more about specific features that are important in the data set.
 
 ```
 % qiime feature-table summarize \
@@ -183,7 +187,21 @@ stdout:
 Saved Visualization to: analysis/rep-seqs-dada2.qzv
 ```
 
+サーバ上にある`table-dada2.qzv`, `rep-seqs-dada2.qzv`をローカルにダウンロードし、[QIIME2 View](https://view.qiime2.org/)でDADA2の結果を眺めてみよう。
+
+```
+% scp username@remote_host:/home/username/analysis/stats-dada2.qzv ./
+% scp username@remote_host:/home/username/analysis/rep-seqs-dada2.qzv ./
+```
+
 ## Taxonomic analysis
+In the next sections we’ll begin to explore the taxonomic composition of the samples, and again relate that to sample metadata. The first step in this process is to assign taxonomy to the sequences in our FeatureData[Sequence] QIIME 2 artifact. We’ll do that using a pre-trained Naive Bayes classifier and the q2-feature-classifier plugin. This classifier was trained on the Greengenes 13_8 99% OTUs, where the sequences have been trimmed to only include 250 bases from the region of the 16S that was sequenced in this analysis (the V4 region, bound by the 515F/806R primer pair). We’ll apply this classifier to our sequences, and we can generate a visualization of the resulting mapping from sequence to taxonomy.
+
+ここでは、SILVA databaseに変更。GreenGenesはしばらく更新されていないが、SILVAは比較的頻繁に更新されている。ここでは機械学習で判断するが、いくつか同じ配列でBLASTをやってみて、うまくいっているか、違いは何かなどみると良い。
+
+Recall that our rep-seqs.qzv visualization allows you to easily BLAST the sequence associated with each feature against the NCBI nt database. Using that visualization and the taxonomy.qzv visualization created here, compare the taxonomic assignments with the taxonomy of the best BLAST hit for a few features. How similar are the assignments? If they’re dissimilar, at what taxonomic level do they begin to differ (e.g., species, genus, family, …)?
+
+参照する配列が短いため、属レベルまでは同定できるが、種レベルまでは厳しい。
 
 ```
 % qiime feature-classifier classify-sklearn \
@@ -217,6 +235,8 @@ stdout:
 ```
 Saved Visualization to: analysis/taxa-bar-plots.qzv
 ```
+
+mock dataと本解析結果を比較してみよう。ササコナフキツノアブラムシからはどのような細菌が検出されたか。最もdominantな細菌はどれか。また、casteやageで違いはあるだろうか。
 
 # References
 ## Web links
