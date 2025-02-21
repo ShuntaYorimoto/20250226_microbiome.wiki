@@ -238,7 +238,7 @@ scpを実行するとパスワード入力を求められるので、パスワ�
 ワイルドカード、ファイル・ディレクトリのアクセス権、リダイレクション、パイプ、シェルスクリプト、コマンドサーチパス、正規表現等が挙げられる。これらの習得には時間を要すが、一度マスターすればデータの扱いが格段に楽になる。本ページの末尾に掲載したReferencesなどを参考に、継続的な学習を推奨する。
 
 # QIIME2を用いた細菌叢解析
-QIIME2 (Quantitative Insights Into Microbial Ecology 2, チャイムツーと読む) は、生データ処理から代表配列の決定、多様性解析、系統解析、データの可視化など様々な機能を提供する、マイクロバイオーム（microbiome, 微生物叢）の解析に特化したオープンソースのバイオインフォマティクスプラットフォームである。特徴として、全ての解析過程が記録され再現可能なデータ追跡システムを備えている。また、様々な解析ツールをQIIME2プラグインとして追加し機能拡張することができる。QIIME2論文（Bolyen et al., 2019, _Nature Biotechnology_）の被引用数は2025年2月20日時点で17,377となっており、マイクロバイオーム研究における標準的な解析ツールとして広く利用されている。
+QIIME2 (Quantitative Insights Into Microbial Ecology 2, チャイムツーと読む) は、生データ処理から ASV (Amplicon Sequence Variant) の決定、多様性解析、系統解析、データの可視化など様々な機能を提供する、マイクロバイオーム（microbiome, 微生物叢）の解析に特化したオープンソースのバイオインフォマティクスプラットフォームである。特徴として、全ての解析過程が記録され再現可能なデータ追跡システムを備えている。また、様々な解析ツールをQIIME2プラグインとして追加し機能拡張することができる。QIIME2論文（Bolyen et al., 2019, _Nature Biotechnology_）の被引用数は2025年2月20日時点で17,377となっており、マイクロバイオーム研究における標準的な解析ツールとして広く利用されている。
 
 ## Core concepts of data files: QIIME2 artifacts and visualizations
 QIIME2特有のデータファイル形式として、 artifacts（拡張子`.qza`）とvisualizations（拡張子`.qzv`）が存在する。
@@ -315,11 +315,13 @@ scp username@remote_host:/home/username/analysis/paired-end-demux.qzv ./
 ## Sequence quality control and feature table construction with DADA2 option
 このステップでは、以下の処理を一度に行い信頼性の高い配列データを抽出する。
 
-* Quality filtering: Quality scoreに基づき、信頼性の低い配列部分を除去する。
-* Primer trimming: PCR増幅の際に用いたプライマー配列部分を除去する。
-* Denoise errors: データからerror rates（ex. A2C, A2G, ...）を学習し、統計的に真のsequence variantsを抽出する。
-* Merge paired reads: forward readsとreverse-complemented reverse readsをmergeし、contig配列を作成する。mergeするには少なくとも12塩基のoverlapが必要（default条件）。ペアが見つからない配列、overlap領域が不十分な配列、結合部分のミスマッチが多い配列は除去される。
-* Remove chimeric contigs: キメラ配列（異なる生物由来の配列が人工的に結合したもの）を除去する。存在量の多い配列を親配列とみなし、検査対象の配列が2つの異なる親配列から再構成可能かを確認する。
+* quality filtering: Quality scoreに基づき、信頼性の低い配列部分を除去する。
+* primer trimming: PCR増幅の際に用いたプライマー配列部分を除去する。
+* denoise errors: データからerror rates（ex. A2C, A2G, ...）を学習し、統計的に真のsequence variantsを抽出する。
+* merge paired reads: forward readsとreverse-complemented reverse readsをmergeし、contig配列を作成する。mergeするには少なくとも12塩基のoverlapが必要（default条件）。ペアが見つからない配列、overlap領域が不十分な配列、結合部分のミスマッチが多い配列は除去される。
+* remove chimeric contigs: キメラ配列（異なる生物由来の配列が人工的に結合したもの）を除去する。存在量の多い配列を親配列とみなし、検査対象の配列が2つの異なる親配列から再構成可能かを確認する。　　
+
+`paired-end-demux.qzv`の"Interactive Quality Plot"を確認すると、forward, reverseともに251塩基目のQuality scoreが若干低いことがわかる。また、本演習で用いるデータのライブラリ作成で用いたキットのプロトコルには、V3-V4領域を増幅する際のプライマー配列長はforwardが16 bp、reverseが24 bpとある。これらの情報をもとに、QIIME2でdada2を動かしてみよう。
 
 ```
 qiime dada2 denoise-paired \
@@ -333,6 +335,19 @@ qiime dada2 denoise-paired \
   --o-table analysis/table-dada2.qza \
   --o-denoising-stats analysis/stats-dada2.qza
 ```
+
+* `--i-demultiplexed-seqs ARTIFACT`: demultiplexedした配列情報を含むartifactsのパスを指定する。
+* `--p-trim-left-f INTEGER`: forward read配列の5'末端から、この数値で指定した位置までの塩基を除去する（primer trimming）。
+* `--p-trim-left-r INTEGER`: reverse read配列の5'末端から、この数値で指定した位置までの塩基を除去する (primer trimming)。
+* `--p-trunc-len-f INTEGER`: forward read配列の3'末端を、この数値で切断する（quality filtering）。
+* `--p-trunc-len-r INTEGER`: reverse read配列の3'末端を、この数値で切断する（quality filtering）。
+* `--p-n-threads NTHREADS`: 並列処理に使用するスレッド数。この数値を大きくすると、計算が早く終わりやすい。
+* `--o-representative-sequences ARTIFACT`: ASV配列を出力する。
+* `--o-table ARTIFACT`: 各サンプルにおけるASVの出現頻度を出力する。
+* `--o-denoising-stats ARTIFACT`: filtering, denoising, merging, chimera removalの各ステップにおける統計情報を出力する。  
+
+
+
 stdout:
 ```
 Saved FeatureTable[Frequency] to: analysis/table-dada2.qza
