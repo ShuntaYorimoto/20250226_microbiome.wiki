@@ -100,7 +100,7 @@ Saved Visualization to: analysis/paired-end-demux.qzv
 [QIIME2 View](https://view.qiime2.org/)に`paired-end-demux.qzv`をdrag&dropし、入力ファイルの統計量を眺めてみよう。
 
 ## Sequence quality control and feature table construction with DADA2 option
-このステップでは、以下の処理を一度に行い信頼性の高い配列データを抽出する。
+QIIME2にはデータの品質管理手法としていくつかのプラグインが利用可能である。中でも代表的なものにDADA2とDeblurがあり、本演習ではDADA2を使用する。ちなみに2025年2月21日時点で、DADA2論文（Callahan et al., 2016, _Nature Methods_）の被引用数は26,454、Deblur論文（Bokulich et al., 2013, _Nature Methods_ ）の被引用数は4,153である。DADA2は、以下のようにデータの品質管理を一括して実行し、信頼性の高い配列データを生成する。
 
 * quality filtering: Quality scoreに基づき、信頼性の低い配列部分を除去する。
 * primer trimming: PCR増幅の際に用いたプライマー配列部分を除去する。
