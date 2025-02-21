@@ -1,7 +1,7 @@
 # 概要
 本演習では、細菌叢解析用統合解析プラットフォームである[QIIME2](https://qiime2.org/) (Bolyen et al., 2019) を用いて、16S rRNA遺伝子のアンプリコンシーケンシングデータを解析する。　　
 
-解析対象は、長野県で採集したササコナフキツノアブラムシ _Ceratovacuna japonica_ のサンプル（1齢普通幼虫、1齢兵隊幼虫、成虫）である。[Quick-16S NGS Library Prep Kit](https://zymoresearch.eu/products/quick-16s-ngs-library-prep-kit?srsltid=AfmBOoqEraPliL7Piqs7vkHVJeUxuxrDSRgz7QD6KQXvj0DY9QSTnOTc) (Zymo Research) を用いてライブラリを作成し、それらをIllumina MiSeqでシーケンシングした（paired end, 251 bp, unpublished data）。ポジティブコントロールとして、既知の組成から成るZymoBIOMICS Microbial Community DNA Standardを用いた。　　
+解析対象は、長野県で採集したササコナフキツノアブラムシ _Ceratovacuna japonica_ のサンプル（1齢普通幼虫、1齢兵隊幼虫、成虫）である。[Quick-16S NGS Library Prep Kit](https://zymoresearch.eu/products/quick-16s-ngs-library-prep-kit?srsltid=AfmBOoqEraPliL7Piqs7vkHVJeUxuxrDSRgz7QD6KQXvj0DY9QSTnOTc) (Zymo Research) を用いてライブラリを作成し、それらをIllumina MiSeqでシーケンシングした（paired end, 251 bp, unpublished data）。増幅箇所は16S rRNA遺伝子のV3-V4領域である。ポジティブコントロールとして、既知の組成から成るZymoBIOMICS Microbial Community DNA Standardを用いた。　　
 
 本解析を通じて、各サンプルにおける細菌叢の組成を明らかにする方法を学ぶ。
 
@@ -313,6 +313,13 @@ scp username@remote_host:/home/username/analysis/paired-end-demux.qzv ./
 [QIIME2 View](https://view.qiime2.org/)に`paired-end-demux.qzv`をdrag&dropし、入力ファイルの統計量を眺めてみよう。
 
 ## Sequence quality control and feature table construction with DADA2 option
+このステップでは、以下の処理を一度に行い信頼性の高い配列データを抽出する。
+
+* Quality filtering: Quality scoreに基づき、信頼性の低い配列部分を除去する。
+* Primer trimming: PCR増幅の際に用いたプライマー配列部分を除去する。
+* Denoise errors: データからerror rates（ex. A2C, A2G, ...）を学習し、統計的に真のsequence variantsを抽出する。
+* Merge paired reads: forward readsとreverse-complemented reverse readsをmergeし、contig配列を作成する。mergeするには少なくとも12塩基のoverlapが必要（default条件）。ペアが見つからない配列、overlap領域が不十分な配列、結合部分のミスマッチが多い配列は除去される。
+* Remove chimeric contigs: キメラ配列（異なる生物由来の配列が人工的に結合したもの）を除去する。存在量の多い配列を親配列とみなし、検査対象の配列が2つの異なる親配列から再構成可能かを確認する。
 
 ```
 qiime dada2 denoise-paired \
