@@ -100,7 +100,7 @@ Saved Visualization to: analysis/paired-end-demux.qzv
 [QIIME2 View](https://view.qiime2.org/)に`paired-end-demux.qzv`をdrag&dropし、入力ファイルの統計量を眺めてみよう。
 
 ## Sequence quality control and feature table construction with DADA2 option
-QIIME2にはデータの品質管理手法としていくつかのプラグインが利用可能である。中でも代表的なものにDADA2とDeblurがあり、本演習ではDADA2を使用する。ちなみに2025年2月21日時点で、DADA2論文（Callahan et al., 2016, _Nature Methods_）の被引用数は26,454、Deblur論文（Bokulich et al., 2013, _Nature Methods_ ）の被引用数は4,153である。DADA2は、以下のようにデータの品質管理を一括して実行し、信頼性の高い配列データを生成する。
+QIIME2にはデータの品質管理手法としていくつかのプラグインが利用可能である。中でも代表的なものにDADA2とDeblurがあり、本演習ではDADA2を使用する。ちなみに2025年2月21日時点で、DADA2論文（Callahan et al., 2016, _Nature Methods_）の被引用数は26,454、Deblur論文（Bokulich et al., 2013, _Nature Methods_）の被引用数は4,153である。DADA2は、以下のようにデータの品質管理を一括して実行し、信頼性の高い配列データを生成する。
 
 * quality filtering: Quality scoreに基づき、信頼性の低い配列部分を除去する。
 * primer trimming: PCR増幅の際に用いたプライマー配列部分を除去する。
@@ -140,6 +140,8 @@ Saved FeatureData[Sequence] to: analysis/rep-seqs-dada2.qza
 Saved SampleData[DADA2Stats] to: analysis/stats-dada2.qza
 ```
 
+統計情報を含むartifactsからvisualizationsを作成しよう。
+
 ```
 % qiime metadata tabulate \
   --m-input-file analysis/stats-dada2.qza \
@@ -148,6 +150,12 @@ Saved SampleData[DADA2Stats] to: analysis/stats-dada2.qza
 stdout:
 ```
 Saved Visualization to: analysis/stats-dada2.qzv
+```
+
+サーバ上にある`stats-dada2.qzv`をローカルにダウンロードし、[QIIME2 View](https://view.qiime2.org/)でDADA2の結果を眺めてみよう。
+
+```
+% scp username@remote_host:/home/username/analysis/stats-dada2.qzv ./
 ```
 
 ## FeatureTable and FeatureData summaries
