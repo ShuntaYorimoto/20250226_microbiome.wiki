@@ -215,3 +215,9 @@ scpを実行するとパスワード入力を求められるので、パスワ�
 `cat`, `head`, `tail`, `cp`, `mv`, `rm`, `wc`, `cut`, `ln`, `sort`, `uniq`, `chmod`, `grep`, `sed`, `awk`, `gzip`, `tar`, `top`
 等、枚挙に遑がない。また、その他重要な概念として、
 ワイルドカード、ファイル・ディレクトリのアクセス権、リダイレクション、パイプ、シェルスクリプト、コマンドサーチパス、正規表現等が挙げられる。これらの習得には時間を要すが、一度マスターすればデータの扱いが格段に楽になる。本ページの末尾に掲載したReferencesなどを参考に、継続的な学習を推奨する。
+
+# References
+## Web links
+* NIBB GITC NGS解析入門: https://github.com/nibb-unix
+## Textbook
+* 『新Linux/UNIX入門 第3版』SB Creative、林晴比古、ISBN: 978-4-7973-6984-7
