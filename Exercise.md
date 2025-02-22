@@ -232,7 +232,7 @@ Saved Visualization to: analysis/taxonomy.qzv
 ```
 
 > **QUESTION**  
-> `rep-seqs.qzv`では、各ASVの配列をNCBI core_ntデータベースに対してBLAST検索することができた。この`rep-seqs.qzv`と、今回新たに作成した`taxonomy.qzv`を使用して、いくつかのASVについて推定されたtaxonomyを比較してみよう。もし結果に違いがある場合、分類階級（species, genus, familyなど）のどのレベルから違いが生じているか確認しよう。  
+> `rep-seqs.qzv`では、各ASVの配列をNCBI core_ntデータベースに対してBLAST検索することができた。この`rep-seqs.qzv`と、今回新たに作成した`taxonomy.qzv`を使用して、推定されたtaxonomyをいくつかのASVで比較してみよう。もし結果に違いがある場合、分類階級（species, genus, familyなど）のどのレベルから違いが生じているか確認しよう。  
 
 では、細菌叢の組成を棒グラフで可視化してみよう。
 
