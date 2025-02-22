@@ -118,9 +118,9 @@ QIIME2 Viewで`paired-end-demux.qzv`の"Interactive Quality Plot"を確認する
   --p-trunc-len-f 250 \
   --p-trunc-len-r 250 \
   --p-n-threads 2 \
-  --o-representative-sequences analysis/rep-seqs-dada2.qza \
-  --o-table analysis/table-dada2.qza \
-  --o-denoising-stats analysis/stats-dada2.qza
+  --o-representative-sequences analysis/rep-seqs.qza \
+  --o-table analysis/table.qza \
+  --o-denoising-stats analysis/stats.qza
 ```
 
 * `--i-demultiplexed-seqs ARTIFACT`: demultiplexedした配列情報を含むartifactsのパスを指定する。
@@ -135,63 +135,63 @@ QIIME2 Viewで`paired-end-demux.qzv`の"Interactive Quality Plot"を確認する
 
 stdout:
 ```
-Saved FeatureTable[Frequency] to: analysis/table-dada2.qza
-Saved FeatureData[Sequence] to: analysis/rep-seqs-dada2.qza
-Saved SampleData[DADA2Stats] to: analysis/stats-dada2.qza
+Saved FeatureTable[Frequency] to: analysis/table.qza
+Saved FeatureData[Sequence] to: analysis/rep-seqs.qza
+Saved SampleData[DADA2Stats] to: analysis/stats.qza
 ```
 
 統計情報を含むartifactsからvisualizationsを作成しよう。
 
 ```
 % qiime metadata tabulate \
-  --m-input-file analysis/stats-dada2.qza \
-  --o-visualization analysis/stats-dada2.qzv
+  --m-input-file analysis/stats.qza \
+  --o-visualization analysis/stats.qzv
 ```
 stdout:
 ```
-Saved Visualization to: analysis/stats-dada2.qzv
+Saved Visualization to: analysis/stats.qzv
 ```
 
-サーバ上にある`stats-dada2.qzv`をローカルにダウンロードし、[QIIME2 View](https://view.qiime2.org/)でDADA2の品質管理処理の結果を眺めてみよう。
+サーバ上にある`stats.qzv`をローカルにダウンロードし、[QIIME2 View](https://view.qiime2.org/)でDADA2の品質管理処理の結果を眺めてみよう。
 
 ```
-% scp username@remote_host:/home/username/analysis/stats-dada2.qzv ./
+% scp username@remote_host:/home/username/analysis/stats.qzv ./
 ```
 
 各サンプルのリード数が処理前後でどの程度変化したかを注意深く観察しよう。著しく減少している場合、以降の解析結果の信頼性に影響を与える可能性がある。その場合は、プライマー配列の残存やquality filteringの閾値が厳しすぎないかどうかなど、原因を検討する必要がある。
 
 ## FeatureTable and FeatureData summaries
-
+DADA2の出力結果として得られた`stats.qza`以外のartifactについて見ていこう。`table.qza`には各サンプルにおけるASVの出現頻度等が記録されており、 `rep-seqs.qza`にはASVの塩基配列情報が格納されている。出力されていた。`table.qza`には各サンプルにどのASVがどれだけあるか、`rep-seqs.qza`にはASVの配列情報などが保存されている。それぞれのartifactからvisualizationを作成しよう。
 After the quality filtering step completes, you’ll want to explore the resulting data. You can do this using the following two commands, which will create visual summaries of the data. The feature-table summarize command will give you information on how many sequences are associated with each sample and with each feature, histograms of those distributions, and some related summary statistics. The feature-table tabulate-seqs command will provide a mapping of feature IDs to sequences, and provide links to easily BLAST each sequence against the NCBI nt database. The latter visualization will be very useful later in the tutorial, when you want to learn more about specific features that are important in the data set.
 
 ```
 % qiime feature-table summarize \
-  --i-table analysis/table-dada2.qza \
-  --o-visualization analysis/table-dada2.qzv \
+  --i-table analysis/table.qza \
+  --o-visualization analysis/table.qzv \
   --m-sample-metadata-file data/sample-metadata.tsv
 ```
 
 stdout:
 ```
-Saved Visualization to: analysis/table-dada2.qzv
+Saved Visualization to: analysis/table.qzv
 ```
 
 ```
 % qiime feature-table tabulate-seqs \
-  --i-data analysis/rep-seqs-dada2.qza \
-  --o-visualization analysis/rep-seqs-dada2.qzv
+  --i-data analysis/rep-seqs.qza \
+  --o-visualization analysis/rep-seqs.qzv
 ```
 
 stdout:
 ```
-Saved Visualization to: analysis/rep-seqs-dada2.qzv
+Saved Visualization to: analysis/rep-seqs.qzv
 ```
 
-サーバ上にある`table-dada2.qzv`, `rep-seqs-dada2.qzv`をローカルにダウンロードし、[QIIME2 View](https://view.qiime2.org/)でDADA2の結果を眺めてみよう。
+サーバ上にある`table.qzv`, `rep-seqs.qzv`をローカルにダウンロードし、[QIIME2 View](https://view.qiime2.org/)でDADA2の結果を眺めてみよう。
 
 ```
-% scp username@remote_host:/home/username/analysis/stats-dada2.qzv ./
-% scp username@remote_host:/home/username/analysis/rep-seqs-dada2.qzv ./
+% scp username@remote_host:/home/username/analysis/stats.qzv ./
+% scp username@remote_host:/home/username/analysis/rep-seqs.qzv ./
 ```
 
 ## Taxonomic analysis
@@ -206,7 +206,7 @@ Recall that our rep-seqs.qzv visualization allows you to easily BLAST the sequen
 ```
 % qiime feature-classifier classify-sklearn \
   --i-classifier data/silva-138-99-nb-classifier.qza \
-  --i-reads analysis/rep-seqs-dada2.qza \
+  --i-reads analysis/rep-seqs.qza \
   --o-classification analysis/taxonomy.qza
 ```
 stdout:
@@ -226,7 +226,7 @@ Saved Visualization to: analysis/taxonomy.qzv
 
 ```
 % qiime taxa barplot \
-  --i-table analysis/table-dada2.qza \
+  --i-table analysis/table.qza \
   --i-taxonomy analysis/taxonomy.qza \
   --m-metadata-file data/sample-metadata.tsv \
   --o-visualization analysis/taxa-bar-plots.qzv
