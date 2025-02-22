@@ -202,14 +202,9 @@ ASVのIDと対応する塩基配列の対応表が確認できる。また、各
 > `table.qzv`の"Feature Detail"で最もFrequencyの高いASVのtaxonomyは何か。`rep-seqs.qzv`からBLAST検索して推定しよう。
 
 ## Taxonomic analysis
-In the next sections we’ll begin to explore the taxonomic composition of the samples, and again relate that to sample metadata. The first step in this process is to assign taxonomy to the sequences in our FeatureData[Sequence] QIIME 2 artifact. We’ll do that using a pre-trained Naive Bayes classifier and the q2-feature-classifier plugin. This classifier was trained on the Greengenes 13_8 99% OTUs, where the sequences have been trimmed to only include 250 bases from the region of the 16S that was sequenced in this analysis (the V4 region, bound by the 515F/806R primer pair). We’ll apply this classifier to our sequences, and we can generate a visualization of the resulting mapping from sequence to taxonomy.
+ASVの分類学的推定を行う。先ほどの`rep-seqs.qzv`ではBLASTによる推定が可能であったが、ここでは事前に学習済みのナイーブベイズ分類器を用いる手法を採用する。この分類器は現在QIIME2が提供しているが、研究目的に応じて独自に作成することも可能である。分類学的推定には、reference databaseとしてSILVAを使用する。QIIME2では主要な細菌叢解析用データベースとしてGreengenesとSILVAを推奨している。SILVAは定期的な更新により最新の分類情報を提供する信頼性の高いデータベースである。Greengenesは2017年以降更新が停止していたが、2022年にGreeengenes2として大規模な更新が行われた。2025年2月22日時点での被引用数は、Greengenes論文 (DeSantis et al., 2006, _Applied and environmental microbiology_) が12,058、Greengenes2論文 (McDonald et al., 2024, _Nature biotechnology_) が184、SILVA論文 (Quast et al., 2012, _Nucleic acids research_) が28,030となっている。  
 
-ここでは、SILVA databaseに変更。GreenGenesはしばらく更新されていないが、SILVAは比較的頻繁に更新されている。ここでは機械学習で判断するが、いくつか同じ配列でBLASTをやってみて、うまくいっているか、違いは何かなどみると良い。
-
-Recall that our rep-seqs.qzv visualization allows you to easily BLAST the sequence associated with each feature against the NCBI nt database. Using that visualization and the taxonomy.qzv visualization created here, compare the taxonomic assignments with the taxonomy of the best BLAST hit for a few features. How similar are the assignments? If they’re dissimilar, at what taxonomic level do they begin to differ (e.g., species, genus, family, …)?
-
-参照する配列が短いため、属レベルまでは同定できるが、種レベルまでは厳しい。
-
+以下のコマンドにより、ナイーブベイズ分類器を用いた分類学的推定を実行する：
 ```
 % qiime feature-classifier classify-sklearn \
   --i-classifier data/silva-138-99-nb-classifier.qza \
@@ -237,7 +232,9 @@ Saved Visualization to: analysis/taxonomy.qzv
 ```
 
 > **QUESTION**  
-> `rep-seqs.qzv`では、各ASVの配列をNCBI core_ntデータベースに対してBLAST検索することができた。この`rep-seqs.qzv`と、今回新たに作成した`taxonomy.qzv`を使用して、いくつかのASVについて推定されたtaxonomyを比較してみよう。もし結果に違いがある場合、分類階級（species, genus, familyなど）のどのレベルから違いが生じているか確認しよう。
+> `rep-seqs.qzv`では、各ASVの配列をNCBI core_ntデータベースに対してBLAST検索することができた。この`rep-seqs.qzv`と、今回新たに作成した`taxonomy.qzv`を使用して、いくつかのASVについて推定されたtaxonomyを比較してみよう。もし結果に違いがある場合、分類階級（species, genus, familyなど）のどのレベルから違いが生じているか確認しよう。  
+
+では、細菌叢の組成を棒グラフで可視化してみよう。
 
 ```
 % qiime taxa barplot \
