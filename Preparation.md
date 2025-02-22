@@ -9,9 +9,9 @@
 4. 表示されたターミナル画面で、以下のコマンドを入力する。
 
 ```
-ssh [username]@[IP address]
+ssh username@remote_host
 ```
-上記の[username]と[IP address]は、事前にメールで伝えた内容に置き換える。
+上記の`username`と`remote_host`は、事前にメールで伝えた内容に置き換える。
 
 5. `password:`と表示されたら、メールで伝えたパスワードを入力する（入力時にパスワードは画面に表示されない）。
 
