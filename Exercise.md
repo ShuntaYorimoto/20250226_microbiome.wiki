@@ -75,7 +75,7 @@ Imported Manifest.tsv as PairedEndFastqManifestPhred33V2 to analysis/paired-end-
 % qiime tools import --help
 ```
 
-出力されたartifactsからvisualizationsを作成しよう。
+リードのクオリティを確認するため、`paired-end-demux.qza`を可視化しよう。
 
 ```
 % qiime demux summarize \
@@ -97,7 +97,7 @@ Saved Visualization to: analysis/paired-end-demux.qzv
 % scp username@remote_host:/home/username/analysis/paired-end-demux.qzv ./
 ```
 
-[QIIME2 View](https://view.qiime2.org/)に`paired-end-demux.qzv`をdrag&dropし、入力ファイルの統計量を眺めてみよう。
+[QIIME2 View](https://view.qiime2.org/)に`paired-end-demux.qzv`をdrag&dropし、"Interactive Quality Plot"を眺めてみよう。
 
 ## Sequence quality control and feature table construction with DADA2 option
 QIIME2にはデータの品質管理手法としていくつかのプラグインが利用可能である。中でも代表的なものにDADA2とDeblurがあり、本演習ではDADA2を使用する。ちなみに2025年2月21日時点で、DADA2論文（Callahan et al., 2016, _Nature Methods_）の被引用数は26,454、Deblur論文（Bokulich et al., 2013, _Nature Methods_）の被引用数は4,153である。DADA2は、以下のようにデータの品質管理を一括して実行し、信頼性の高い配列データを生成する。
@@ -140,7 +140,7 @@ Saved FeatureData[Sequence] to: analysis/rep-seqs.qza
 Saved SampleData[DADA2Stats] to: analysis/stats.qza
 ```
 
-統計情報を含むartifactsからvisualizationsを作成しよう。
+DADA2の結果を確認するために、`stats.qza`を可視化しよう。
 
 ```
 % qiime metadata tabulate \
@@ -152,7 +152,7 @@ stdout:
 Saved Visualization to: analysis/stats.qzv
 ```
 
-サーバ上にある`stats.qzv`をローカルにダウンロードし、[QIIME2 View](https://view.qiime2.org/)でDADA2の品質管理処理の結果を眺めてみよう。
+サーバ上にある`stats.qzv`をローカルにダウンロードし、[QIIME2 View](https://view.qiime2.org/)で`stats.qzv`の中身を眺めてみよう。
 
 ```
 % scp username@remote_host:/home/username/analysis/stats.qzv ./
@@ -161,8 +161,7 @@ Saved Visualization to: analysis/stats.qzv
 各サンプルのリード数が処理前後でどの程度変化したかを注意深く観察しよう。著しく減少している場合、以降の解析結果の信頼性に影響を与える可能性がある。その場合は、プライマー配列の残存やquality filteringの閾値が厳しすぎないかどうかなど、原因を検討する必要がある。
 
 ## FeatureTable and FeatureData summaries
-DADA2の出力結果として得られた`stats.qza`以外のartifactについて見ていこう。`table.qza`には各サンプルにおけるASVの出現頻度等が記録されており、 `rep-seqs.qza`にはASVの塩基配列情報が格納されている。出力されていた。`table.qza`には各サンプルにどのASVがどれだけあるか、`rep-seqs.qza`にはASVの配列情報などが保存されている。それぞれのartifactからvisualizationを作成しよう。
-After the quality filtering step completes, you’ll want to explore the resulting data. You can do this using the following two commands, which will create visual summaries of the data. The feature-table summarize command will give you information on how many sequences are associated with each sample and with each feature, histograms of those distributions, and some related summary statistics. The feature-table tabulate-seqs command will provide a mapping of feature IDs to sequences, and provide links to easily BLAST each sequence against the NCBI nt database. The latter visualization will be very useful later in the tutorial, when you want to learn more about specific features that are important in the data set.
+次に、DADA2の出力結果として得られた`stats.qza`以外のartifactについて可視化しよう。
 
 ```
 % qiime feature-table summarize \
@@ -187,12 +186,21 @@ stdout:
 Saved Visualization to: analysis/rep-seqs.qzv
 ```
 
-サーバ上にある`table.qzv`, `rep-seqs.qzv`をローカルにダウンロードし、[QIIME2 View](https://view.qiime2.org/)でDADA2の結果を眺めてみよう。
+サーバ上にある`table.qzv`, `rep-seqs.qzv`をローカルにダウンロードし、[QIIME2 View](https://view.qiime2.org/)で確認しよう。
 
 ```
-% scp username@remote_host:/home/username/analysis/stats.qzv ./
+% scp username@remote_host:/home/username/analysis/table.qzv ./
 % scp username@remote_host:/home/username/analysis/rep-seqs.qzv ./
 ```
+
+1. `table.qzv`
+"Overview"ではデータの概要が表示される。ここでのFeatureは個々のASVを指す。"Feature Detail"では各ASVの出現頻度や検出されたサンプルが閲覧できる。
+
+2. `rep-seqs.qzv`
+ASVのIDと対応する塩基配列の対応表が確認できる。また、各配列をNCBI core_ntデータベースに対してBLAST検索するためのリンクも提供されており、これにより検出された配列のtaxonomyを推定できる。
+
+> **QUESTION**  
+> `table.qzv`の"Feature Detail"で最もFrequencyの高いASVの細菌種は何か。`rep-seqs.qzv`からBLAST検索してみよう。
 
 ## Taxonomic analysis
 In the next sections we’ll begin to explore the taxonomic composition of the samples, and again relate that to sample metadata. The first step in this process is to assign taxonomy to the sequences in our FeatureData[Sequence] QIIME 2 artifact. We’ll do that using a pre-trained Naive Bayes classifier and the q2-feature-classifier plugin. This classifier was trained on the Greengenes 13_8 99% OTUs, where the sequences have been trimmed to only include 250 bases from the region of the 16S that was sequenced in this analysis (the V4 region, bound by the 515F/806R primer pair). We’ll apply this classifier to our sequences, and we can generate a visualization of the resulting mapping from sequence to taxonomy.
