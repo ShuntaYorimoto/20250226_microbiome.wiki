@@ -187,20 +187,19 @@ Saved Visualization to: analysis/rep-seqs.qzv
 ```
 
 サーバ上にある`table.qzv`, `rep-seqs.qzv`をローカルにダウンロードし、[QIIME2 View](https://view.qiime2.org/)で確認しよう。
-
 ```
 % scp username@remote_host:/home/username/analysis/table.qzv ./
 % scp username@remote_host:/home/username/analysis/rep-seqs.qzv ./
 ```
 
-1. `table.qzv`
+1. `table.qzv`  
 "Overview"ではデータの概要が表示される。ここでのFeatureは個々のASVを指す。"Feature Detail"では各ASVの出現頻度や検出されたサンプルが閲覧できる。
 
-2. `rep-seqs.qzv`
+2. `rep-seqs.qzv`  
 ASVのIDと対応する塩基配列の対応表が確認できる。また、各配列をNCBI core_ntデータベースに対してBLAST検索するためのリンクも提供されており、これにより検出された配列のtaxonomyを推定できる。
 
 > **QUESTION**  
-> `table.qzv`の"Feature Detail"で最もFrequencyの高いASVの細菌種は何か。`rep-seqs.qzv`からBLAST検索してみよう。
+> `table.qzv`の"Feature Detail"で最もFrequencyの高いASVのtaxonomyは何か。`rep-seqs.qzv`からBLAST検索して推定しよう。
 
 ## Taxonomic analysis
 In the next sections we’ll begin to explore the taxonomic composition of the samples, and again relate that to sample metadata. The first step in this process is to assign taxonomy to the sequences in our FeatureData[Sequence] QIIME 2 artifact. We’ll do that using a pre-trained Naive Bayes classifier and the q2-feature-classifier plugin. This classifier was trained on the Greengenes 13_8 99% OTUs, where the sequences have been trimmed to only include 250 bases from the region of the 16S that was sequenced in this analysis (the V4 region, bound by the 515F/806R primer pair). We’ll apply this classifier to our sequences, and we can generate a visualization of the resulting mapping from sequence to taxonomy.
@@ -232,6 +231,14 @@ stdout:
 Saved Visualization to: analysis/taxonomy.qzv
 ```
 
+サーバ上にある`taxonomy.qzv`をローカルにダウンロードし、[QIIME2 View](https://view.qiime2.org/)で確認しよう。
+```
+% scp username@remote_host:/home/username/analysis/taxonomy.qzv ./
+```
+
+> **QUESTION**  
+> `rep-seqs.qzv`では、各ASVの配列をNCBI core_ntデータベースに対してBLAST検索することができた。この`rep-seqs.qzv`と、今回新たに作成した`taxonomy.qzv`を使用して、いくつかのASVについて推定されたtaxonomyを比較してみよう。もし結果に違いがある場合、分類階級（species, genus, familyなど）のどのレベルから違いが生じているか確認しよう。
+
 ```
 % qiime taxa barplot \
   --i-table analysis/table.qza \
@@ -244,7 +251,18 @@ stdout:
 Saved Visualization to: analysis/taxa-bar-plots.qzv
 ```
 
-mock dataと本解析結果を比較してみよう。ササコナフキツノアブラムシからはどのような細菌が検出されたか。最もdominantな細菌はどれか。また、casteやageで違いはあるだろうか。
+サーバ上にある`taxa-bar-plots.qzv`をローカルにダウンロードし、[QIIME2 View](https://view.qiime2.org/)で確認しよう。
+```
+% scp username@remote_host:/home/username/analysis/taxa-bar-plots.qzv ./
+```
+
+Taxonomic LevelをLevel 6 (genus) にして眺めてみよう。CSV形式でDownloadするとリード数の詳細が閲覧できるので、それも確認しよう。
+
+> **QUESTION**  
+> 1. ZymoBIOMICS Microbial Community DNA Standardでは、8種類の細菌 (_Listeria monocytogenes_, _Pseudomonas aeruginosa_, _Bacillus subtilis_, _Escherichia coli_, _Salmonella enterica_, _Lactobacillus fermentum_, _Enterococcus faecalis_, _Staphylococcus aureus_) がそれぞれ12%ずつ、および2種類の真菌 (_Saccharomyces cerevisiae_, _Cryptococcus neoformans_) が2%ずつ含まれている。シーケンス結果（"ZymoBIOMICS-standard"）から、各細菌種が理論値通りの割合で検出されているか。なお、真菌は16S rRNA gene amplicon sequencing解析では検出されないため、結果に含まれていないはずである。また、予期せぬ微生物種の混入はないか。
+> 2. ササコナフキツノアブラムシからどのような細菌が検出されたか。また、アブラムシの発達段階 (age) やカースト (caste) による細菌叢の違いはあるか。
+
+ちなみに、"Citations"タブを確認すると、これまでの解析で引用すべき論文のリストが閲覧できる。また、"Provenance"タブを確認すると、これまでの解析の流れを追える。
 
 # References
 ## Web links
