@@ -1,7 +1,7 @@
 # 概要
 本演習では、細菌叢解析用統合解析プラットフォームである[QIIME2](https://qiime2.org/) (Bolyen et al., 2019) を用いて、16S rRNA遺伝子のアンプリコンシーケンシングデータを解析する。なお、UNIXコマンドに不慣れな場合は、本演習に必要なものに絞って解説した[[UNIX入門|UNIX_basic]]を事前に確認しておくことを推奨する。  
 
-解析対象は、長野県で採集したササコナフキツノアブラムシ _Ceratovacuna japonica_ のサンプル（1齢普通幼虫、1齢兵隊幼虫、成虫）である。[Quick-16S NGS Library Prep Kit](https://zymoresearch.eu/products/quick-16s-ngs-library-prep-kit?srsltid=AfmBOoqEraPliL7Piqs7vkHVJeUxuxrDSRgz7QD6KQXvj0DY9QSTnOTc) (Zymo Research) を用いてライブラリを作成し、それらをIllumina MiSeqでシーケンシングした（paired end, 251 bp, unpublished data）。増幅箇所は16S rRNA遺伝子のV3-V4領域である。ポジティブコントロールとして、既知の組成から成るZymoBIOMICS Microbial Community DNA Standardを用いた。　　
+解析対象は、長野県で採集したササコナフキツノアブラムシ _Ceratovacuna japonica_ のサンプル（1齢普通幼虫、1齢兵隊幼虫、成虫）である。[Quick-16S NGS Library Prep Kit](https://zymoresearch.eu/products/quick-16s-ngs-library-prep-kit?srsltid=AfmBOoqEraPliL7Piqs7vkHVJeUxuxrDSRgz7QD6KQXvj0DY9QSTnOTc) (Zymo Research) を用いてライブラリを作成し、それらをIllumina MiSeqでシーケンシングした（paired end, 251 bp, unpublished data）。増幅箇所は16S rRNA遺伝子のV3-V4 (341F - 806R) 領域である。ポジティブコントロールとして、既知の組成から成るZymoBIOMICS Microbial Community DNA Standardを用いた。　　
 
 本解析を通じて、各サンプルにおける細菌叢の組成を明らかにする方法を学ぶ。
 
