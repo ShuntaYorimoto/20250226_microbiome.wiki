@@ -30,14 +30,18 @@ ssh username@remote_host
 ```
 上記の`username`と`remote_host`は、事前にメールで伝えた内容に置き換える。
 
-ちなみに、OS標準のTerminal.appの他には、iTerm2が人気があり、筆者は長年愛用している。
-
-
 5. `password:`と表示されたら、メールで伝えたパスワードを入力する（入力時にパスワードは画面に表示されない）。
 
+詳細は、基礎生物学研究所のトレーニングコースの資料を参照いただきたい。
+
+* [Mac UNIX環境構築ガイド](https://github.com/nibb-gitc/gitc2025mar-rnaseq/blob/main/documents/terminal.pdf)
 
 
+# Windows10/11
 
-# Windows10
+Windows Subsystem for Linux（WSL、Linux用Windowsサブシステム）を使う。
 
-# Windows11
+詳細は、基礎生物学研究所のトレーニングコースの資料を参照いただきたい。
+
+* [Windows10 UNIX環境構築ガイド](https://github.com/nibb-gitc/gitc2025mar-rnaseq/blob/main/documents/WSL_win10.pdf)
+* [Windows11 UNIX環境構築ガイド](https://github.com/nibb-gitc/gitc2025mar-rnaseq/blob/main/documents/WSL_win11.pdf)
