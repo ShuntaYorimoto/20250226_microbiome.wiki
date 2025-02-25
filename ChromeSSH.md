@@ -10,8 +10,7 @@ Google Chrome はインストールされている前提。OSは問わない。
 
 Google Chrome上で、Chrome ウェブストア：Secure Shell　にアクセス（https://chromewebstore.google.com/detail/secure-shell/iodihamcpbpeioajjeobimgagajmlibd）
 
-{{:computer:250224a-secure_shell_-_chrome.png?600|}}
-
+<img src="https://raw.githubusercontent.com/ShuntaYorimoto/20250226_microbiome/master/wiki/img/250224a-Secure_Shell_-_Chrome.png" width="600">
 
 
 Chromeに追加　ボタンをプッシュ。そうすると以下のようなダイアログがポップアップ。
@@ -47,6 +46,6 @@ Add extension　をクリック。これでインストール完了。
 
 パスワードを入力
 
-{{:computer:250224k-user00_tara-aws-fd0_.png?600|}}
+{{:computer:250224k-user00_tara-aws-fd0_.png?800|}}
 
 接続に成功すると上記のような画面になる。
