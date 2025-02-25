@@ -45,3 +45,12 @@ Windows Subsystem for Linux（WSL、Linux用Windowsサブシステム）を使�
 
 * [Windows10 UNIX環境構築ガイド](https://github.com/nibb-gitc/gitc2025mar-rnaseq/blob/main/documents/WSL_win10.pdf)
 * [Windows11 UNIX環境構築ガイド](https://github.com/nibb-gitc/gitc2025mar-rnaseq/blob/main/documents/WSL_win11.pdf)
+
+# その他の方法
+
+## Webブラウザ「Google Chrome」の機能拡張 Secure Shell を使う
+
+
+## VSCode を使う
+
+（中級者以上向け）プログラマに人気の [Visual Studio Code (VSCode)](https://code.visualstudio.com/) に、Remote SSH の拡張機能をインストールする。詳細は、インターねとや成書に情報が多数あるので、自分で調べてください。
