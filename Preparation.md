@@ -6,7 +6,7 @@ UNIXのコマンドライン環境でソフトウェアを実行する。AWS上�
 
 ## サーバ情報
 
-* IP address: 54.249.100.124
+* IP address: [メールで連絡済]
 * OS: Ubuntu 24.04 LTS
 * Instance type: m6a.4xlarge (16 cores; 64GB RAM; 第3世代 AMD EPYCプロセッサ) 
 
@@ -66,3 +66,10 @@ ssh username@remote_host
 ## VSCode を使う
 
 （中級者以上向け）プログラマに人気の [Visual Studio Code (VSCode)](https://code.visualstudio.com/) に、Remote SSH の拡張機能をインストールする。詳細は、ネットや成書に情報が多数あるので、自分で調べてください。
+
+# ユーザー環境
+
+各ユーザーのホームディレクトリの直下に、data ディレクトリがあり、その中に今回の演習で使うデータが保存されている。
+
+  * ~/data
+
