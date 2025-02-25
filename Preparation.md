@@ -30,7 +30,13 @@ ssh username@remote_host
 ```
 上記の`username`と`remote_host`は、事前にメールで伝えた内容に置き換える。
 
+ちなみに、OS標準のTerminal.appの他には、iTerm2が人気があり、筆者は長年愛用している。
+
+
 5. `password:`と表示されたら、メールで伝えたパスワードを入力する（入力時にパスワードは画面に表示されない）。
+
+
+
 
 # Windows10
 
