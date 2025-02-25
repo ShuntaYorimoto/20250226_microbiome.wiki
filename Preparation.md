@@ -65,4 +65,4 @@ ssh username@remote_host
 
 ## VSCode を使う
 
-（中級者以上向け）プログラマに人気の [Visual Studio Code (VSCode)](https://code.visualstudio.com/) に、Remote SSH の拡張機能をインストールする。詳細は、インターねとや成書に情報が多数あるので、自分で調べてください。
+（中級者以上向け）プログラマに人気の [Visual Studio Code (VSCode)](https://code.visualstudio.com/) に、Remote SSH の拡張機能をインストールする。詳細は、ネットや成書に情報が多数あるので、自分で調べてください。
