@@ -41,10 +41,21 @@ ssh username@remote_host
 
 Windows Subsystem for Linux（WSL、Linux用Windowsサブシステム）を使う。
 
-詳細は、基礎生物学研究所のトレーニングコースの資料を参照いただきたい。
+WSLの構築方法は、基礎生物学研究所のトレーニングコースの資料を参照いただきたい。
 
 * [Windows10 UNIX環境構築ガイド](https://github.com/nibb-gitc/gitc2025mar-rnaseq/blob/main/documents/WSL_win10.pdf)
 * [Windows11 UNIX環境構築ガイド](https://github.com/nibb-gitc/gitc2025mar-rnaseq/blob/main/documents/WSL_win11.pdf)
+
+ログイン方法は Mac の項で書いたのと同じ。
+
+ターミナル画面で、以下のコマンドを入力する。
+
+```
+ssh username@remote_host
+```
+上記の`username`と`remote_host`は、事前にメールで伝えた内容に置き換える。
+
+`password:`と表示されたら、メールで伝えたパスワードを入力する（入力時にパスワードは画面に表示されない）。
 
 # その他の方法
 
