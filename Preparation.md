@@ -61,6 +61,7 @@ ssh username@remote_host
 
 ## Webブラウザ「Google Chrome」の機能拡張 Secure Shell を使う
 
+* [[ChromeSSH]]
 
 ## VSCode を使う
 
