@@ -15,8 +15,7 @@ Google Chrome上で、Chrome ウェブストア：Secure Shell　にアクセス
 
 Chromeに追加　ボタンをプッシュ。そうすると以下のようなダイアログがポップアップ。
 
-{{:computer:250224b-secure_shell_-_chrome.png?400|}}
-
+<img src="https://raw.githubusercontent.com/ShuntaYorimoto/20250226_microbiome/master/wiki/img/250224b-Secure_Shell_-_Chrome.png" width="400">
 
 Add extension　をクリック。これでインストール完了。
 
