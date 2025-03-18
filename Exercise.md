@@ -43,7 +43,7 @@ Soldier1stInstarNymph   /home/user00/data/reads/Soldier1stInstarNymph_R1.fastq.g
 ZymoBIOMICS-standard    /home/user00/data/reads/ZymoBIOMICS-standard_R1.fastq.gz        /home/user00/data/reads/ZymoBIOMICS-standard_R2.fastq.gz
 ```
 
-`cp`コマンドで`Manifest.tsv`を作成し、`emacs`で絶対パスの'user00'の部分を自分のユーザー名に変更する。
+`cp`コマンドで`Manifest.tsv`を作成し、`emacs`で絶対パスの'user00'の部分を自分のユーザー名に変更する。なお、emacsでの編集に不慣れな方用に、特別措置として”Manifest.template.tsv”でも計算ができるようにした。以後”Manifest.tsv”の部分を”Manifest.template.tsv”に替えて計算することができる。
 ```
 cp data/Manifest.template.tsv data/Manifest.tsv
 emacs data/Manifest.tsv
