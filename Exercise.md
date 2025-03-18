@@ -32,15 +32,21 @@ QIIME2特有のデータファイル形式として、 artifacts（拡張子`.qz
  
 現在のNGSでは、複数のサンプルに固有のバーコード（インデックス配列）を付与し、1回のシーケンス実行（ラン）で同時に処理することが一般的である。このように混合された状態をmultiplexedデータと呼び、バーコード情報を用いて各サンプルのデータを仕分けた状態をdemultiplexedデータと呼ぶ。近年は、公共データベースやシーケンス業者からの納品時点で、demultiplexed形式のデータとなっていることが標準的である。  
 
-本演習で用いるデータは、demultiplexed形式である。この形式のデータを入力する場合、"Manifest file"の使用が推奨される。"Manifest file"は、タブ区切り形式（.tsv）のテキストファイルで、サンプルIDと対応するFASTQファイルの絶対パスを関連付ける。では、すでに用意されている`~/data/Manifest.tsv`の内容を確認してみよう。ホームディレクトリ上で`less`コマンドを使用して内容を表示する。
+本演習で用いるデータは、demultiplexed形式である。この形式のデータを入力する場合、"Manifest file"の使用が推奨される。"Manifest file"は、タブ区切り形式（.tsv）のテキストファイルで、サンプルIDと対応するFASTQファイルの絶対パスを関連付ける。では、すでに用意されている`~/data/Manifest.template.tsv`の内容を確認してみよう。ホームディレクトリ上で`less`コマンドを使用して内容を表示する。
 
 ```
-less -S data/Manifest.tsv
-sample-id	forward-absolute-filepath	reverse-absolute-filepath
-Reproductive1stInstarNymph	/Users/shntyrmt/data/reads/Reproductive1stInstarNymph_R1.fastq.gz	/Users/shntyrmt/data/reads/Reproductive1stInstarNymph_R2.fastq.gz
-ReproductiveAdult	/Users/shntyrmt/data/reads/ReproductiveAdult_R1.fastq.gz	/Users/shntyrmt/data/reads/ReproductiveAdult_R2.fastq.gz
-Soldier1stInstarNymph	/Users/shntyrmt/data/reads/Soldier1stInstarNymph_R1.fastq.gz	/Users/shntyrmt/data/reads/Soldier1stInstarNymph_R2.fastq.gz
-ZymoBIOMICS-standard	/Users/shntyrmt/data/reads/ZymoBIOMICS-standard_R1.fastq.gz	/Users/shntyrmt/data/reads/ZymoBIOMICS-standard_R2.fastq.gz
+less -S data/Manifest.template.tsv
+sample-id       forward-absolute-filepath       reverse-absolute-filepath
+Reproductive1stInstarNymph      /home/user00/data/reads/Reproductive1stInstarNymph_R1.fastq.gz         /home/user00/data/reads/Reproductive1stInstarNymph_R2.fastq.gz
+ReproductiveAdult       /home/user00/data/reads/ReproductiveAdult_R1.fastq.gz   /home/user00/data/reads/ReproductiveAdult_R2.fastq.gz
+Soldier1stInstarNymph   /home/user00/data/reads/Soldier1stInstarNymph_R1.fastq.gz       /home/user00/data/reads/Soldier1stInstarNymph_R2.fastq.gz
+ZymoBIOMICS-standard    /home/user00/data/reads/ZymoBIOMICS-standard_R1.fastq.gz        /home/user00/data/reads/ZymoBIOMICS-standard_R2.fastq.gz
+```
+
+`cp`コマンドで`Manifest.tsv`を作成し、`emacs`で絶対パスの'user00'の部分を自分のユーザー名に変更する。
+```
+cp data/Manifest.template.tsv data/Manifest.tsv
+emacs data/Manifest.tsv
 ```
 
 解析結果を保存するディレクトリを作成しよう。ホームディレクトリ上で`mkdir`コマンドを使用してanalysisディレクトリを作成する。
